@@ -7,13 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 0.10.0 (2026-12-01)
+
 ### Changed
 
+- Synced with upstream OpenMLS through [commit `711d28ea5279`](https://github.com/openmls/openmls/commit/711d28ea5279f5ba27d6563a5ce84927e18e1f0f).
 - Adopted the upstream [crypto-provider randomness API](https://github.com/openmls/openmls/pull/2328). Implement `random_array` and `random_vec` on `OpenMlsCrypto` and call them through `provider.crypto()`. Commit builders now take one crypto provider. Group ID and GREASE generation return typed errors when entropy is unavailable.
 - Pinned the ReallyMe provider to ReallyMe Crypto 0.5.0. The workspace now requires Rust 1.100.
-
 - Updated the libcrux and HPKE dependencies alongside upstream, and incorporated
   the upstream [0.10.0 release notes](book/src/releases/0.10.0.md).
+- Aligned `openmls_memory_storage` with the upstream testing and prototyping provider. Production consumers supply their own storage provider. ReallyMe Messaging owns the wiping of its live serialized MLS buffers.
 
 ### Fixed
 
@@ -22,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Use the draft's `MLS Component` label for component operations. Deploy this change together across peers using these operations ([#2293](https://github.com/openmls/openmls/pull/2293)).
 - Keep ML-DSA stack frames out of unrelated RustCrypto signature operations
   ([#2339](https://github.com/openmls/openmls/pull/2339)).
+- Updated the locked `url` dependency to 2.5.9 for [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592.html).
 
 
 ## 0.9.6 (2026-11-15)
