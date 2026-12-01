@@ -14,6 +14,7 @@
 
 ---
 
+<!-- ANCHOR: book-introduction -->
 [OpenMLS](https://github.com/openmls/openmls) is a Rust implementation of the
 Messaging Layer Security protocol defined in
 [RFC 9420](https://datatracker.ietf.org/doc/html/rfc9420). ReallyMe maintains
@@ -160,3 +161,4 @@ OpenMLS is a trademark or trade name of the OpenMLS project and its respective
 owners. ReallyMe does not claim ownership of the OpenMLS name or marks.
 
 ReallyMe<sup>®</sup> is a registered trademark of ReallyMe Technologies Limited.
+<!-- ANCHOR_END: book-introduction -->

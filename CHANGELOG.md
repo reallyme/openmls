@@ -12,11 +12,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Adopted the upstream [crypto-provider randomness API](https://github.com/openmls/openmls/pull/2328). Implement `random_array` and `random_vec` on `OpenMlsCrypto` and call them through `provider.crypto()`. Commit builders now take one crypto provider. Group ID and GREASE generation return typed errors when entropy is unavailable.
 - Pinned the ReallyMe provider to ReallyMe Crypto 0.5.0. The workspace now requires Rust 1.100.
 
+- Updated the libcrux and HPKE dependencies alongside upstream, and incorporated
+  the upstream [0.10.0 release notes](book/src/releases/0.10.0.md).
+
 ### Fixed
 
 - Emit member-specific proposals in ascending leaf order ([#2247](https://github.com/openmls/openmls/pull/2247)).
 - Validate AppDataUpdate proposal lists against the current group context ([#2286](https://github.com/openmls/openmls/pull/2286)).
 - Use the draft's `MLS Component` label for component operations. Deploy this change together across peers using these operations ([#2293](https://github.com/openmls/openmls/pull/2293)).
+- Keep ML-DSA stack frames out of unrelated RustCrypto signature operations
+  ([#2339](https://github.com/openmls/openmls/pull/2339)).
+
 
 ## 0.9.6 (2026-11-15)
 

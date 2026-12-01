@@ -19,6 +19,9 @@ information.
 Security issues in the ReallyMe OpenMLS fork and
 `openmls_reallyme_provider` can be reported here.
 
+File ordinary defects in testing and prototyping crates, such as
+`openmls_memory_storage`, as regular issues.
+
 Issues in the underlying [`reallyme-crypto`](https://github.com/reallyme/crypto)
 implementation should be reported through
 [that repository's private vulnerability reporting](https://github.com/reallyme/crypto/security/advisories/new)
