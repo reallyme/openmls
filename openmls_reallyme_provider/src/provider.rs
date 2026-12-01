@@ -68,7 +68,6 @@ where
     S: StorageProvider<{ openmls_traits::storage::CURRENT_VERSION }>,
 {
     type CryptoProvider = CryptoProvider;
-    type RandProvider = CryptoProvider;
     type StorageProvider = S;
 
     fn storage(&self) -> &Self::StorageProvider {
@@ -76,10 +75,6 @@ where
     }
 
     fn crypto(&self) -> &Self::CryptoProvider {
-        &self.crypto
-    }
-
-    fn rand(&self) -> &Self::RandProvider {
         &self.crypto
     }
 }

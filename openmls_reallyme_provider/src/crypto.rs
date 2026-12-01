@@ -41,7 +41,7 @@ use reallyme_crypto::{
 use tls_codec::SecretVLBytes;
 use zeroize::Zeroizing;
 
-use crate::{hpke, kdf};
+use crate::{hpke, kdf, random};
 
 const ED25519_PRIVATE_KEY_LENGTH: usize = 32;
 const ED25519_PUBLIC_KEY_LENGTH: usize = 32;
@@ -50,7 +50,7 @@ const ED25519_SIGNATURE_LENGTH: usize = 64;
 #[cfg(not(all(feature = "wasm", target_arch = "wasm32", not(feature = "native"))))]
 pub(crate) fn generate_signature_keypair() -> Result<(Zeroizing<Vec<u8>>, Vec<u8>), CryptoError> {
     let mut seed = Zeroizing::new([0u8; ED25519_PRIVATE_KEY_LENGTH]);
-    CryptoProvider::fill_random(&mut *seed).map_err(|_| CryptoError::InsufficientRandomness)?;
+    random::fill_random(&mut *seed)?;
     let (public, private) = reallyme_crypto::ed25519::generate_ed25519_keypair_from_seed(&seed)
         .map_err(|_| CryptoError::InsufficientRandomness)?;
     Ok((private, public))
@@ -489,5 +489,13 @@ impl OpenMlsCrypto for CryptoProvider {
     #[cfg(feature = "virtual-clients-draft")]
     fn ff1_aes128_decrypt(&self, key: &[u8; 16], ciphertext: u32) -> Result<u32, CryptoError> {
         crate::ff1::decrypt(key, ciphertext)
+    }
+
+    fn random_array<const N: usize>(&self) -> Result<[u8; N], CryptoError> {
+        random::random_array()
+    }
+
+    fn random_vec(&self, len: usize) -> Result<Vec<u8>, CryptoError> {
+        random::random_vec(len)
     }
 }

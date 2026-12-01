@@ -2,7 +2,7 @@ use std::collections::HashSet;
 
 use openmls_traits::{
     crypto::OpenMlsCrypto,
-    types::{Ciphersuite, VerifiableCiphersuite},
+    types::{Ciphersuite, CryptoError, VerifiableCiphersuite},
 };
 use serde::{Deserialize, Serialize};
 use tls_codec::{TlsDeserialize, TlsDeserializeBytes, TlsSerialize, TlsSize};
@@ -422,15 +422,16 @@ impl Capabilities {
     /// // Create capabilities with GREASE values injected
     /// let capabilities = Capabilities::builder()
     ///     .build()
-    ///     .with_grease(provider.rand());
+    ///     .with_grease(provider.crypto())?;
     ///
     /// // Verify GREASE values were added
     /// assert!(capabilities.ciphersuites().iter().any(|cs| cs.is_grease()));
     /// assert!(capabilities.extensions().iter().any(|ext| ext.is_grease()));
     /// assert!(capabilities.proposals().iter().any(|prop| prop.is_grease()));
     /// assert!(capabilities.credentials().iter().any(|cred| cred.is_grease()));
+    /// # Ok::<(), openmls_traits::types::CryptoError>(())
     /// ```
-    pub fn with_grease(mut self, rand: &impl openmls_traits::random::OpenMlsRand) -> Self {
+    pub fn with_grease(mut self, crypto: &impl OpenMlsCrypto) -> Result<Self, CryptoError> {
         use crate::credentials::CredentialType;
         use crate::extensions::ExtensionType;
         use crate::messages::proposals::ProposalType;
@@ -438,29 +439,29 @@ impl Capabilities {
 
         // Add GREASE ciphersuite if none present
         if !self.ciphersuites.iter().any(|cs| cs.is_grease()) {
-            let grease_cs = VerifiableCiphersuite::new(crate::grease::random_grease_value(rand));
+            let grease_cs = VerifiableCiphersuite::new(crate::grease::random_grease_value(crypto)?);
             self.ciphersuites.push(grease_cs);
         }
 
         // Add GREASE extension if none present
         if !self.extensions.iter().any(|ext| ext.is_grease()) {
-            let grease_ext = ExtensionType::Grease(crate::grease::random_grease_value(rand));
+            let grease_ext = ExtensionType::Grease(crate::grease::random_grease_value(crypto)?);
             self.extensions.push(grease_ext);
         }
 
         // Add GREASE proposal if none present
         if !self.proposals.iter().any(|prop| prop.is_grease()) {
-            let grease_prop = ProposalType::Grease(crate::grease::random_grease_value(rand));
+            let grease_prop = ProposalType::Grease(crate::grease::random_grease_value(crypto)?);
             self.proposals.push(grease_prop);
         }
 
         // Add GREASE credential if none present
         if !self.credentials.iter().any(|cred| cred.is_grease()) {
-            let grease_cred = CredentialType::Grease(crate::grease::random_grease_value(rand));
+            let grease_cred = CredentialType::Grease(crate::grease::random_grease_value(crypto)?);
             self.credentials.push(grease_cred);
         }
 
-        self
+        Ok(self)
     }
 }
 
@@ -522,14 +523,15 @@ impl CapabilitiesBuilder {
     /// let provider = OpenMlsRustCrypto::default();
     ///
     /// let capabilities = Capabilities::builder()
-    ///     .with_grease(provider.rand())
+    ///     .with_grease(provider.crypto())?
     ///     .build();
     ///
     /// // GREASE values were added
     /// assert!(capabilities.ciphersuites().iter().any(|cs| cs.is_grease()));
+    /// # Ok::<(), openmls_traits::types::CryptoError>(())
     /// ```
-    pub fn with_grease(self, rand: &impl openmls_traits::random::OpenMlsRand) -> Self {
-        Self(self.0.with_grease(rand))
+    pub fn with_grease(self, crypto: &impl OpenMlsCrypto) -> Result<Self, CryptoError> {
+        self.0.with_grease(crypto).map(Self)
     }
 
     /// Builds the [`Capabilities`].

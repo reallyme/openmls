@@ -33,6 +33,7 @@ rand_chacha = { version = "0.10" }
 hpke-rs-crypto = { version = "0.8" }
 hpke-rs-rust-crypto = { version = "0.8" }
 tls_codec = { workspace = true }
+zeroize = "1.9"
 ml-dsa = { version = "0.1.0", optional = true }
 thiserror = { workspace = true }
 # FF1-AES128 backing for the virtual-clients-draft reuse-guard PRP.

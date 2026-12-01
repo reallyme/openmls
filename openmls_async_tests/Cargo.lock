@@ -1542,7 +1542,6 @@ dependencies = [
  "serde",
  "serde_json",
  "thiserror",
- "zeroize",
 ]
 
 [[package]]
@@ -1567,6 +1566,7 @@ dependencies = [
  "sha2 0.11.1",
  "thiserror",
  "tls_codec",
+ "zeroize",
 ]
 
 [[package]]

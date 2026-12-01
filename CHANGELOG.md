@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+- Adopted the upstream [crypto-provider randomness API](https://github.com/openmls/openmls/pull/2328). Implement `random_array` and `random_vec` on `OpenMlsCrypto` and call them through `provider.crypto()`. Commit builders now take one crypto provider. Group ID and GREASE generation return typed errors when entropy is unavailable.
+- Pinned the ReallyMe provider to ReallyMe Crypto 0.5.0. The workspace now requires Rust 1.100.
+
+### Fixed
+
+- Emit member-specific proposals in ascending leaf order ([#2247](https://github.com/openmls/openmls/pull/2247)).
+- Validate AppDataUpdate proposal lists against the current group context ([#2286](https://github.com/openmls/openmls/pull/2286)).
+- Use the draft's `MLS Component` label for component operations. Deploy this change together across peers using these operations ([#2293](https://github.com/openmls/openmls/pull/2293)).
+
 ## 0.9.6 (2026-11-15)
 
 ### Changed

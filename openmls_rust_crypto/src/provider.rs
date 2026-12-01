@@ -1,4 +1,4 @@
-use std::sync::RwLock;
+use std::sync::Mutex;
 
 use aes_gcm::{
     aead::{Aead, Payload},
@@ -13,7 +13,6 @@ use hpke_rs_crypto::types as hpke_types;
 use hpke_rs_rust_crypto::HpkeRustCrypto;
 use openmls_traits::{
     crypto::OpenMlsCrypto,
-    random::OpenMlsRand,
     types::{
         self, AeadType, Ciphersuite, CryptoError, ExporterSecret, HashType, HpkeAeadType,
         HpkeCiphertext, HpkeConfig, HpkeKdfType, HpkeKemType, HpkeKeyPair, SignatureScheme,
@@ -23,15 +22,16 @@ use p256::{
     ecdsa::{signature::Verifier, Signature, SigningKey, VerifyingKey},
     elliptic_curve::Generate as _,
 };
-use rand_core::{SeedableRng as _, TryRng as _, UnwrapErr};
+use rand_core::{Rng as _, SeedableRng as _};
 use sha2::{Digest, Sha256, Sha384, Sha512};
 use tls_codec::SecretVLBytes;
+use zeroize::Zeroizing;
 
 use crate::hmac;
 
-#[derive(Debug)]
+#[derive(Debug, Default)]
 pub struct RustCrypto {
-    rng: RwLock<rand_chacha::ChaCha20Rng>,
+    rng: Mutex<Option<rand_chacha::ChaCha20Rng>>,
 }
 
 // For testing we want to clone.
@@ -43,12 +43,25 @@ impl Clone for RustCrypto {
     }
 }
 
-impl Default for RustCrypto {
-    fn default() -> Self {
-        Self {
-            // `Default` cannot return an error, so a failing system RNG panics here.
-            rng: RwLock::new(rand_chacha::ChaCha20Rng::from_rng(&mut UnwrapErr(SysRng))),
-        }
+impl RustCrypto {
+    fn with_rng<T>(
+        &self,
+        operation: impl FnOnce(&mut rand_chacha::ChaCha20Rng) -> T,
+    ) -> Result<T, CryptoError> {
+        let mut state = self
+            .rng
+            .lock()
+            .map_err(|_| CryptoError::InsufficientRandomness)?;
+        // Initialize through a fallible operation so entropy errors can be
+        // reported to the caller and a failed initialization can be retried.
+        let rng = match state.as_mut() {
+            Some(rng) => rng,
+            None => state.insert(
+                rand_chacha::ChaCha20Rng::try_from_rng(&mut SysRng)
+                    .map_err(|_| CryptoError::InsufficientRandomness)?,
+            ),
+        };
+        Ok(operation(rng))
     }
 }
 
@@ -291,42 +304,24 @@ impl OpenMlsCrypto for RustCrypto {
     ) -> Result<(Vec<u8>, Vec<u8>), openmls_traits::types::CryptoError> {
         match alg {
             SignatureScheme::ECDSA_SECP256R1_SHA256 => {
-                let mut rng = self
-                    .rng
-                    .write()
-                    .map_err(|_| CryptoError::InsufficientRandomness)?;
-                let k = SigningKey::generate_from_rng(&mut *rng);
+                let k = self.with_rng(SigningKey::generate_from_rng)?;
                 let pk = k.verifying_key().to_sec1_point(false).as_bytes().into();
                 Ok((k.to_bytes().as_slice().into(), pk))
             }
             SignatureScheme::ED25519 => {
-                let mut rng = self
-                    .rng
-                    .write()
-                    .map_err(|_| CryptoError::InsufficientRandomness)?;
-                let sk = ed25519_dalek::SigningKey::generate(&mut *rng);
+                let sk = self.with_rng(ed25519_dalek::SigningKey::generate)?;
                 let pk = sk.verifying_key().to_bytes().into();
                 Ok((sk.to_bytes().into(), pk))
             }
             SignatureScheme::ECDSA_SECP384R1_SHA384 => {
-                let mut rng = self
-                    .rng
-                    .write()
-                    .map_err(|_| CryptoError::InsufficientRandomness)?;
-                let k = p384::ecdsa::SigningKey::generate_from_rng(&mut *rng);
+                let k = self.with_rng(p384::ecdsa::SigningKey::generate_from_rng)?;
                 let pk = k.verifying_key().to_sec1_point(false).as_bytes().into();
                 Ok((k.to_bytes().as_slice().into(), pk))
             }
             #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
             SignatureScheme::MLDSA44 => {
                 use ml_dsa::{Generate, Keypair};
-                let sk = {
-                    let mut rng = self
-                        .rng
-                        .write()
-                        .map_err(|_| CryptoError::InsufficientRandomness)?;
-                    ml_dsa::SigningKey::<ml_dsa::MlDsa44>::generate_from_rng(&mut *rng)
-                };
+                let sk = self.with_rng(ml_dsa::SigningKey::<ml_dsa::MlDsa44>::generate_from_rng)?;
                 let pk = sk.verifying_key().encode().to_vec();
                 let sk = sk.to_seed().to_vec();
                 Ok((sk, pk))
@@ -334,13 +329,7 @@ impl OpenMlsCrypto for RustCrypto {
             #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
             SignatureScheme::MLDSA65 => {
                 use ml_dsa::{Generate, Keypair};
-                let sk = {
-                    let mut rng = self
-                        .rng
-                        .write()
-                        .map_err(|_| CryptoError::InsufficientRandomness)?;
-                    ml_dsa::SigningKey::<ml_dsa::MlDsa65>::generate_from_rng(&mut *rng)
-                };
+                let sk = self.with_rng(ml_dsa::SigningKey::<ml_dsa::MlDsa65>::generate_from_rng)?;
                 let pk = sk.verifying_key().encode().to_vec();
                 let sk = sk.to_seed().to_vec();
                 Ok((sk, pk))
@@ -348,13 +337,7 @@ impl OpenMlsCrypto for RustCrypto {
             #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
             SignatureScheme::MLDSA87 => {
                 use ml_dsa::{Generate, Keypair};
-                let sk = {
-                    let mut rng = self
-                        .rng
-                        .write()
-                        .map_err(|_| CryptoError::InsufficientRandomness)?;
-                    ml_dsa::SigningKey::<ml_dsa::MlDsa87>::generate_from_rng(&mut *rng)
-                };
+                let sk = self.with_rng(ml_dsa::SigningKey::<ml_dsa::MlDsa87>::generate_from_rng)?;
                 let pk = sk.verifying_key().encode().to_vec();
                 let sk = sk.to_seed().to_vec();
                 Ok((sk, pk))
@@ -653,6 +636,21 @@ impl OpenMlsCrypto for RustCrypto {
     fn ff1_aes128_decrypt(&self, key: &[u8; 16], ciphertext: u32) -> Result<u32, CryptoError> {
         crate::ff1::decrypt(key, ciphertext)
     }
+    fn random_array<const N: usize>(&self) -> Result<[u8; N], CryptoError> {
+        let mut output = Zeroizing::new([0u8; N]);
+        self.with_rng(|rng| rng.fill_bytes(&mut *output))?;
+        Ok(core::mem::replace(&mut *output, [0u8; N]))
+    }
+
+    fn random_vec(&self, len: usize) -> Result<Vec<u8>, CryptoError> {
+        let mut output = Zeroizing::new(Vec::new());
+        output
+            .try_reserve_exact(len)
+            .map_err(|_| CryptoError::TooMuchData)?;
+        output.resize(len, 0);
+        self.with_rng(|rng| rng.fill_bytes(&mut output))?;
+        Ok(core::mem::take(&mut *output))
+    }
 }
 
 fn hpke_from_config(config: HpkeConfig) -> Hpke<HpkeRustCrypto> {
@@ -672,34 +670,6 @@ fn hpke_psk_from_config(config: HpkeConfig) -> Hpke<HpkeRustCrypto> {
         kdf_mode(config.1),
         aead_mode(config.2),
     )
-}
-
-impl OpenMlsRand for RustCrypto {
-    type Error = RandError;
-
-    fn random_array<const N: usize>(&self) -> Result<[u8; N], Self::Error> {
-        let mut rng = self.rng.write().map_err(|_| Self::Error::LockPoisoned)?;
-        let mut out = [0u8; N];
-        rng.try_fill_bytes(&mut out)
-            .map_err(|_| Self::Error::NotEnoughRandomness)?;
-        Ok(out)
-    }
-
-    fn random_vec(&self, len: usize) -> Result<Vec<u8>, Self::Error> {
-        let mut rng = self.rng.write().map_err(|_| Self::Error::LockPoisoned)?;
-        let mut out = vec![0u8; len];
-        rng.try_fill_bytes(&mut out)
-            .map_err(|_| Self::Error::NotEnoughRandomness)?;
-        Ok(out)
-    }
-}
-
-#[derive(thiserror::Error, Debug, Copy, Clone, PartialEq, Eq)]
-pub enum RandError {
-    #[error("Rng lock is poisoned.")]
-    LockPoisoned,
-    #[error("Unable to collect enough randomness.")]
-    NotEnoughRandomness,
 }
 
 #[cfg(test)]

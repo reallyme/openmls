@@ -40,26 +40,27 @@
 //!
 //! // Inject random GREASE values into capabilities
 //! let capabilities = Capabilities::builder()
-//!     .with_grease(provider.rand())
+//!     .with_grease(provider.crypto())?
 //!     .build();
 //!
 //! // Capabilities now contain random GREASE values
 //! assert!(capabilities.ciphersuites().iter().any(|cs| cs.is_grease()));
+//! # Ok::<(), openmls_traits::types::CryptoError>(())
 //! ```
 
-use openmls_traits::random::OpenMlsRand;
-
+use openmls_traits::{crypto::OpenMlsCrypto, types::CryptoError};
 // Re-export GREASE constants and functions from traits crate
 pub use openmls_traits::grease::{is_grease_value, GREASE_VALUES};
 
 /// Returns a random GREASE value from the set of valid GREASE values.
 ///
-/// This function uses the provided random number generator to select one of the
-/// 15 valid GREASE values defined in RFC 9420.
+/// This function uses randomness from the crypto provider to select one of the
+/// 15 valid GREASE values defined in RFC 9420. Returns the provider error if
+/// it cannot supply randomness.
 ///
 /// # Arguments
 ///
-/// * `rand` - A random number generator implementing [`OpenMlsRand`]
+/// * `crypto` - An implementation of `OpenMlsCrypto`, used for randomness
 ///
 /// # Returns
 ///
@@ -72,16 +73,14 @@ pub use openmls_traits::grease::{is_grease_value, GREASE_VALUES};
 /// use openmls_rust_crypto::RustCrypto;
 ///
 /// let crypto = RustCrypto::default();
-/// let grease = random_grease_value(&crypto);
+/// let grease = random_grease_value(&crypto)?;
 /// assert!(openmls::grease::is_grease_value(grease));
+/// # Ok::<(), openmls_traits::types::CryptoError>(())
 /// ```
-pub fn random_grease_value(rand: &impl OpenMlsRand) -> u16 {
-    // Generate a random index into the GREASE_VALUES array
-    let random_bytes: [u8; 1] = rand
-        .random_array()
-        .expect("Failed to generate random bytes");
-    let index = (random_bytes[0] % GREASE_VALUES.len() as u8) as usize;
-    GREASE_VALUES[index]
+pub fn random_grease_value(crypto: &impl OpenMlsCrypto) -> Result<u16, CryptoError> {
+    let [random_byte] = crypto.random_array()?;
+    let index = usize::from(random_byte) % GREASE_VALUES.len();
+    Ok(GREASE_VALUES[index])
 }
 
 #[cfg(test)]
@@ -144,7 +143,7 @@ mod tests {
 
         // Generate multiple random GREASE values and verify they're all valid
         for _ in 0..100 {
-            let value = random_grease_value(&crypto);
+            let value = random_grease_value(&crypto).expect("test randomness");
             assert!(
                 is_grease_value(value),
                 "random_grease_value returned non-GREASE value: 0x{:04X}",

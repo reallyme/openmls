@@ -2,84 +2,59 @@
 //
 // SPDX-License-Identifier: MIT
 
-use std::fmt;
-
-use openmls_traits::random::OpenMlsRand;
+use openmls_traits::types::CryptoError;
 use reallyme_crypto::{
     core::RngOutputKind,
     csprng::{OsSecureRandom, SecureRandom},
 };
-use thiserror::Error;
 use zeroize::Zeroizing;
 
-use crate::CryptoProvider;
-
-/// Fixed, non-sensitive reasons for provider randomness failures.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum RandErrorReason {
-    /// The operating system entropy source was unavailable.
-    EntropyUnavailable,
-    /// The requested allocation could not be represented or reserved.
-    AllocationFailed,
+pub(crate) fn fill_random(output: &mut [u8]) -> Result<(), CryptoError> {
+    let mut random = OsSecureRandom;
+    random
+        .fill_secure(output, RngOutputKind::Generic)
+        .map_err(|_| CryptoError::InsufficientRandomness)
 }
 
-impl fmt::Display for RandErrorReason {
-    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let description = match self {
-            Self::EntropyUnavailable => "entropy unavailable",
-            Self::AllocationFailed => "random output allocation failed",
-        };
-        formatter.write_str(description)
-    }
+pub(crate) fn random_array<const N: usize>() -> Result<[u8; N], CryptoError> {
+    // Keep the destination zeroizing in case entropy fails after a partial write.
+    let mut output = Zeroizing::new([0u8; N]);
+    fill_random(&mut *output)?;
+    Ok(core::mem::replace(&mut *output, [0u8; N]))
 }
 
-/// Error returned by the ReallyMe OpenMLS randomness provider.
-#[derive(Clone, Copy, Debug, Error, PartialEq, Eq)]
-pub enum RandError {
-    /// Secure random generation failed for a fixed, non-sensitive reason.
-    #[error("secure random generation failed: {reason}")]
-    Generation {
-        /// Machine-readable failure reason.
-        reason: RandErrorReason,
-    },
+pub(crate) fn random_vec(length: usize) -> Result<Vec<u8>, CryptoError> {
+    // Transfer the allocated buffer to the caller only after a complete fill.
+    let mut output = Zeroizing::new(Vec::new());
+    output
+        .try_reserve_exact(length)
+        .map_err(|_| CryptoError::TooMuchData)?;
+    output.resize(length, 0);
+    fill_random(&mut output)?;
+    Ok(core::mem::take(&mut *output))
 }
 
-impl CryptoProvider {
-    pub(crate) fn fill_random(output: &mut [u8]) -> Result<(), RandError> {
-        let mut random = OsSecureRandom;
-        random
-            .fill_secure(output, RngOutputKind::Generic)
-            .map_err(|_| RandError::Generation {
-                reason: RandErrorReason::EntropyUnavailable,
-            })
-    }
-}
+#[cfg(test)]
+mod tests {
+    use openmls_traits::{crypto::OpenMlsCrypto, types::CryptoError};
 
-impl OpenMlsRand for CryptoProvider {
-    type Error = RandError;
+    use crate::CryptoProvider;
 
-    fn random_array<const N: usize>(&self) -> Result<[u8; N], Self::Error> {
-        // The OS API is expected to fill atomically, but its error contract
-        // does not guarantee that a future backend cannot partially write.
-        // Keep the destination zeroizing until success so an error never
-        // leaves partially generated key material in a dead stack buffer.
-        let mut output = Zeroizing::new([0u8; N]);
-        Self::fill_random(&mut *output)?;
-        Ok(core::mem::replace(&mut *output, [0u8; N]))
+    #[test]
+    fn random_output_respects_the_requested_length() -> Result<(), CryptoError> {
+        let crypto = CryptoProvider;
+        assert!(crypto.random_array::<0>()?.is_empty());
+        assert!(crypto.random_vec(0)?.is_empty());
+        assert_eq!(crypto.random_array::<32>()?.len(), 32);
+        assert_eq!(crypto.random_vec(32)?.len(), 32);
+        Ok(())
     }
 
-    fn random_vec(&self, length: usize) -> Result<Vec<u8>, Self::Error> {
-        // As with fixed-size output, the wrapper scrubs any partially filled
-        // allocation on entropy-source failure. On success the allocation is
-        // transferred directly into the trait-required `Vec` without copying.
-        let mut output = Zeroizing::new(Vec::new());
-        output
-            .try_reserve_exact(length)
-            .map_err(|_| RandError::Generation {
-                reason: RandErrorReason::AllocationFailed,
-            })?;
-        output.resize(length, 0);
-        Self::fill_random(&mut output)?;
-        Ok(core::mem::take(&mut *output))
+    #[test]
+    fn oversized_random_output_returns_a_typed_error() {
+        assert_eq!(
+            CryptoProvider.random_vec(usize::MAX),
+            Err(CryptoError::TooMuchData)
+        );
     }
 }

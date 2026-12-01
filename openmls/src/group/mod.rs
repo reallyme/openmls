@@ -4,11 +4,11 @@
 
 use std::fmt::Display;
 
+use openmls_traits::{crypto::OpenMlsCrypto, types::CryptoError};
 use serde::{Deserialize, Serialize};
 use tls_codec::*;
 
 use crate::extensions::*;
-use openmls_traits::random::OpenMlsRand;
 
 #[cfg(test)]
 use crate::ciphersuite::*;
@@ -68,10 +68,11 @@ impl GroupId {
     /// Create a new (random) group ID.
     ///
     /// Group IDs should be random and not be misused as, e.g., a group name.
-    pub fn random(rng: &impl OpenMlsRand) -> Self {
-        Self {
-            value: rng.random_vec(16).expect("Not enough randomness.").into(),
-        }
+    pub fn random(crypto: &impl OpenMlsCrypto) -> Result<Self, CryptoError> {
+        const GROUP_ID_LEN: usize = 16;
+        Ok(Self {
+            value: crypto.random_vec(GROUP_ID_LEN)?.into(),
+        })
     }
 
     /// Create a group ID from a byte slice.

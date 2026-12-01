@@ -3,22 +3,18 @@ use openmls_traits::{types::CryptoError, OpenMlsProvider};
 mod crypto;
 #[cfg(feature = "virtual-clients-draft")]
 mod ff1;
-mod rand;
 
 pub use crypto::CryptoProvider;
-pub use rand::RandError;
 
 /// The libcrux-backed provider for OpenMLS.
+#[derive(Default)]
 pub struct Provider {
-    // The CryptoProvider serves as both the Rand and Crypto provider
     crypto: crypto::CryptoProvider,
     storage: openmls_memory_storage::MemoryStorage,
 }
 
 impl Provider {
-    /// Instantiate a libcrux-based Provider
-    /// This method uses non-panicking instantiation of the underlying CryptoProvider,
-    /// and should be preferred to `Provider::default()`.
+    /// Instantiate a libcrux-based provider and verify entropy availability now.
     pub fn new() -> Result<Self, CryptoError> {
         let crypto = crypto::CryptoProvider::new()?;
         let storage = openmls_memory_storage::MemoryStorage::default();
@@ -27,18 +23,8 @@ impl Provider {
     }
 }
 
-impl Default for Provider {
-    fn default() -> Self {
-        let crypto = crypto::CryptoProvider::new().unwrap();
-        let storage = openmls_memory_storage::MemoryStorage::default();
-
-        Self { crypto, storage }
-    }
-}
-
 impl OpenMlsProvider for Provider {
     type CryptoProvider = CryptoProvider;
-    type RandProvider = CryptoProvider;
     type StorageProvider = openmls_memory_storage::MemoryStorage;
 
     fn storage(&self) -> &Self::StorageProvider {
@@ -46,10 +32,6 @@ impl OpenMlsProvider for Provider {
     }
 
     fn crypto(&self) -> &Self::CryptoProvider {
-        &self.crypto
-    }
-
-    fn rand(&self) -> &Self::RandProvider {
         &self.crypto
     }
 }

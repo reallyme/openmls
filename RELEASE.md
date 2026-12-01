@@ -58,11 +58,11 @@ Do not use `--all-features` for the `cargo deny` release gate: that would enable
 `interop-tests`, `mls-flow-tests`, and `test-utils`, which are test adapters,
 not production inputs.
 
-The ReallyMe Crypto 0.4.2 configuration enables the following HPKE components:
+The ReallyMe Crypto 0.5.0 configuration enables the following HPKE components:
 ML-KEM-768, ML-KEM-1024, ML-KEM-1024/P-384, X-Wing, HKDF-SHA256,
 HKDF-SHA384, AES-256-GCM, and ChaCha20-Poly1305 where required. Release checks
 must show that the production graph contains only those HPKE components, does
-not expose deterministic test-vector APIs, and uses exactly version 0.4.2 for
+not expose deterministic test-vector APIs, and uses exactly version 0.5.0 for
 every `reallyme-crypto` crate.
 
 The provider uses the published `reallyme-crypto-hpke` crate with its

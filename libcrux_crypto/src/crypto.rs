@@ -12,13 +12,15 @@ use libcrux_hmac_drbg::{HmacDrbgSha256, MAX_GENERATE_BYTES};
 use rand::rngs::SysRng;
 
 use tls_codec::SecretVLBytes;
+use zeroize::Zeroizing;
 
 /// Application-specific personalization string mixed into the HMAC-DRBG seed.
 const PERSONALIZATION: &[u8] = b"openmls-libcrux-hmac-drbg-v1";
 
 /// The libcrux-backed cryptography provider for OpenMLS
+#[derive(Default)]
 pub struct CryptoProvider {
-    pub(super) rng: Mutex<HmacDrbgSha256>,
+    rng: Mutex<Option<HmacDrbgSha256>>,
 }
 
 impl CryptoProvider {
@@ -29,8 +31,28 @@ impl CryptoProvider {
             .map_err(|_| CryptoError::InsufficientRandomness)?;
 
         Ok(Self {
-            rng: Mutex::new(drbg),
+            rng: Mutex::new(Some(drbg)),
         })
+    }
+
+    fn with_rng<T>(
+        &self,
+        operation: impl FnOnce(&mut HmacDrbgSha256) -> Result<T, CryptoError>,
+    ) -> Result<T, CryptoError> {
+        let mut state = self
+            .rng
+            .lock()
+            .map_err(|_| CryptoError::CryptoLibraryError)?;
+        // A default provider seeds on first use so entropy failures can be
+        // returned and retried without panicking during construction.
+        let rng = match state.as_mut() {
+            Some(rng) => rng,
+            None => state.insert(
+                HmacDrbgSha256::new_from_sys_rng(PERSONALIZATION)
+                    .map_err(|_| CryptoError::InsufficientRandomness)?,
+            ),
+        };
+        operation(rng)
     }
 
     /// Fill `out` with fresh randomness from the HMAC-DRBG.
@@ -39,22 +61,18 @@ impl CryptoProvider {
     /// reseed interval is reached, and splits requests larger than
     /// [`MAX_GENERATE_BYTES`] into multiple `generate` calls. Any failure to
     /// obtain OS entropy for a reseed is propagated rather than panicking.
-    pub(super) fn fill_random(&self, out: &mut [u8]) -> Result<(), CryptoError> {
-        let mut drbg = self
-            .rng
-            .lock()
-            .map_err(|_| CryptoError::CryptoLibraryError)?;
-
-        for chunk in out.chunks_mut(MAX_GENERATE_BYTES) {
-            if drbg.needs_reseed() {
-                drbg.reseed_from_rng(&mut SysRng, &[])
+    fn fill_random(&self, out: &mut [u8]) -> Result<(), CryptoError> {
+        self.with_rng(|drbg| {
+            for chunk in out.chunks_mut(MAX_GENERATE_BYTES) {
+                if drbg.needs_reseed() {
+                    drbg.reseed_from_rng(&mut SysRng, &[])
+                        .map_err(|_| CryptoError::InsufficientRandomness)?;
+                }
+                drbg.generate(chunk, &[])
                     .map_err(|_| CryptoError::InsufficientRandomness)?;
             }
-            drbg.generate(chunk, &[])
-                .map_err(|_| CryptoError::InsufficientRandomness)?;
-        }
-
-        Ok(())
+            Ok(())
+        })
     }
 }
 
@@ -309,12 +327,10 @@ impl OpenMlsCrypto for CryptoProvider {
                 Ok((sk.to_vec(), pk.to_vec()))
             }
             SignatureScheme::ECDSA_SECP256R1_SHA256 => {
-                let mut drbg = self
-                    .rng
-                    .lock()
-                    .map_err(|_| CryptoError::CryptoLibraryError)?;
-                let sk = libcrux_ecdsa::p256::PrivateKey::random(&mut *drbg)
-                    .map_err(|_| CryptoError::SigningError)?;
+                let sk = self.with_rng(|drbg| {
+                    libcrux_ecdsa::p256::PrivateKey::random(drbg)
+                        .map_err(|_| CryptoError::SigningError)
+                })?;
                 // Same wire format as the RustCrypto provider: the private key
                 // is the raw 32-byte scalar, the public key the uncompressed
                 // SEC1 point.
@@ -390,17 +406,15 @@ impl OpenMlsCrypto for CryptoProvider {
                     .map_err(|_| CryptoError::InvalidLength)?;
                 // The ECDSA nonce is rejection-sampled inside libcrux through
                 // the provider DRBG; a randomness failure surfaces as an error.
-                let mut drbg = self
-                    .rng
-                    .lock()
-                    .map_err(|_| CryptoError::CryptoLibraryError)?;
-                let signature = libcrux_ecdsa::p256::rand::sign(
-                    libcrux_ecdsa::DigestAlgorithm::Sha256,
-                    data,
-                    &sk,
-                    &mut *drbg,
-                )
-                .map_err(|_| CryptoError::SigningError)?;
+                let signature = self.with_rng(|drbg| {
+                    libcrux_ecdsa::p256::rand::sign(
+                        libcrux_ecdsa::DigestAlgorithm::Sha256,
+                        data,
+                        &sk,
+                        drbg,
+                    )
+                    .map_err(|_| CryptoError::SigningError)
+                })?;
                 Ok(signature.to_der().as_bytes().to_vec())
             }
             #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
@@ -602,6 +616,23 @@ impl OpenMlsCrypto for CryptoProvider {
     #[cfg(feature = "virtual-clients-draft")]
     fn ff1_aes128_decrypt(&self, key: &[u8; 16], ciphertext: u32) -> Result<u32, CryptoError> {
         crate::ff1::decrypt(key, ciphertext)
+    }
+
+    fn random_array<const N: usize>(&self) -> Result<[u8; N], CryptoError> {
+        let mut output = Zeroizing::new([0u8; N]);
+        self.fill_random(&mut *output)?;
+        Ok(core::mem::replace(&mut *output, [0u8; N]))
+    }
+
+    fn random_vec(&self, len: usize) -> Result<Vec<u8>, CryptoError> {
+        // A reseed can fail after earlier chunks have been filled.
+        let mut output = Zeroizing::new(Vec::new());
+        output
+            .try_reserve_exact(len)
+            .map_err(|_| CryptoError::TooMuchData)?;
+        output.resize(len, 0);
+        self.fill_random(&mut output)?;
+        Ok(core::mem::take(&mut *output))
     }
 }
 

@@ -49,6 +49,4 @@ pub use openmls_memory_storage::{MemoryStorage, MemoryStorageError};
 #[cfg(any(feature = "native", feature = "wasm"))]
 pub use provider::Provider;
 #[cfg(any(feature = "native", feature = "wasm"))]
-pub use random::{RandError, RandErrorReason};
-#[cfg(any(feature = "native", feature = "wasm"))]
 pub use signer::{ReallyMeSigner, ReallyMeSuiteSigner};

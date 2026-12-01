@@ -96,7 +96,7 @@ jobs:
           sudo apt-get -y install protobuf-compiler # Needed to build the interop client
       - uses: actions/checkout@v7
       # keep in sync with rust-version in Cargo.toml
-      - uses: dtolnay/rust-toolchain@1.96.0
+      - uses: dtolnay/rust-toolchain@1.100.0
       - uses: Swatinem/rust-cache@v2
       # ReallyMe Crypto sets the workspace floor. Check every target and
       # feature together so no package can silently retain a lower, untested
@@ -107,4 +107,4 @@ jobs:
           set -euo pipefail
           features=$(cargo metadata --locked --no-deps --format-version 1 | jq -r \
             '.packages[] | .name as $p | .features | del(.async) | keys[] | "\($p)/\(.)"')
-          cargo +1.96.0 check --locked --workspace --all-targets -F "${features}"
+          cargo +1.100.0 check --locked --workspace --all-targets -F "${features}"

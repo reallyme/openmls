@@ -10,7 +10,6 @@
 use openmls_reallyme_provider::CryptoProvider;
 use openmls_traits::{
     crypto::OpenMlsCrypto as _,
-    random::OpenMlsRand as _,
     types::{
         AeadType, Ciphersuite, CryptoError, HashType, HpkeAeadType, HpkeKdfType, HpkeKemType,
         SignatureScheme,
