@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a5f6396a.js";
+            window.path_to_searchindex_js = "../searchindex-41ded361.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-5c7e1a74.js"></script>
+        <script src="../toc-532909b4.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -202,7 +202,7 @@ directly by value:</p>
 <pre><code class="language-rust no_run noplayground">    // Alice commits a ReInit proposal by value to reinitialize the group as
     // a new group with a fresh group id (and, optionally, a new protocol version,
     // ciphersuite or extensions).
-    let new_group_id = GroupId::random(alice_provider.rand());
+    let new_group_id = GroupId::random(alice_provider.crypto()).expect("test randomness");
     let reinit_proposal = ReInitProposal::new(
         new_group_id.clone(),
         ProtocolVersion::Mls10,
@@ -217,12 +217,7 @@ directly by value:</p>
         .add_proposal(Proposal::ReInit(Box::new(reinit_proposal.clone())))
         .load_psks(alice_provider.storage())
         .unwrap()
-        .build(
-            alice_provider.rand(),
-            alice_provider.crypto(),
-            &amp;alice_signer,
-            |_| true,
-        )
+        .build(alice_provider.crypto(), &amp;alice_signer, |_| true)
         .unwrap()
         .stage_commit(alice_provider)
         .unwrap();
@@ -237,7 +232,7 @@ directly by value:</p>
 <pre><code class="language-rust no_run noplayground">    // Alice proposes to reinitialize the group as a new group with a fresh
     // group id (and, optionally, a new protocol version, ciphersuite or
     // extensions).
-    let new_group_id = GroupId::random(alice_provider.rand());
+    let new_group_id = GroupId::random(alice_provider.crypto()).expect("test randomness");
     let reinit_proposal = ReInitProposal::new(
         new_group_id.clone(),
         ProtocolVersion::Mls10,
@@ -255,12 +250,7 @@ directly by value:</p>
         .consume_proposal_store(true)
         .load_psks(alice_provider.storage())
         .unwrap()
-        .build(
-            alice_provider.rand(),
-            alice_provider.crypto(),
-            &amp;alice_signer,
-            |_| true,
-        )
+        .build(alice_provider.crypto(), &amp;alice_signer, |_| true)
         .unwrap()
         .stage_commit(alice_provider)
         .unwrap();

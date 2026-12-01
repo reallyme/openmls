@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a5f6396a.js";
+            window.path_to_searchindex_js = "../searchindex-41ded361.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-5c7e1a74.js"></script>
+        <script src="../toc-532909b4.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -425,7 +425,6 @@ fn setup_group_with_app_data_support&lt;'a, Provider: OpenMlsProvider&gt;(
     // Build and stage the commit
     let commit_bundle = commit_stage
         .build(
-            alice_party.provider.rand(),
             alice_party.provider.crypto(),
             &amp;alice.party.signer,
             |_proposal| true, // accept all proposals

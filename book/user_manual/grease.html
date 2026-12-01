@@ -35,10 +35,10 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-a5f6396a.js";
+            window.path_to_searchindex_js = "../searchindex-41ded361.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="../toc-5c7e1a74.js"></script>
+        <script src="../toc-532909b4.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -276,11 +276,11 @@ let provider = OpenMlsRustCrypto::default();
 let capabilities = Capabilities::builder()
     .ciphersuites(vec![ciphersuite])
     .credentials(vec![CredentialType::Basic])
-    .with_grease(provider.rand())
+    .with_grease(provider.crypto())?
     .build();
 
 // Or on an existing Capabilities instance
-let capabilities = some_capabilities.with_grease(provider.rand());
+let capabilities = some_capabilities.with_grease(provider.crypto())?;
 <span class="boring">}</span></code></pre>
 <p>This will add one random GREASE value to each capability list
 (ciphersuites, extensions, proposals, and credentials)
@@ -293,10 +293,10 @@ so capabilities built this way still have to state them.</p>
 <pre class="playground"><code class="language-rust"><span class="boring">#![allow(unused)]
 </span><span class="boring">fn main() {
 </span>use openmls::grease::random_grease_value;
-use openmls_rust_crypto::OpenMlsRustCrypto;
+use openmls_rust_crypto::RustCrypto;
 
-let crypto = OpenMlsRustCrypto::default();
-let grease_value = random_grease_value(&amp;crypto);
+let crypto = RustCrypto::default();
+let grease_value = random_grease_value(&amp;crypto)?;
 
 // Use in capabilities
 let grease_proposal = ProposalType::Grease(grease_value);
@@ -379,7 +379,7 @@ let signature_keys = SignatureKeyPair::new(
 let capabilities = Capabilities::builder()
     .ciphersuites(vec![Ciphersuite::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519])
     .credentials(vec![CredentialType::Basic])
-    .with_grease(provider.rand())
+    .with_grease(provider.crypto())?
     .build();
 
 // Create a KeyPackage with GREASE values
