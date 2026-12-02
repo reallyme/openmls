@@ -1725,7 +1725,7 @@ dependencies = [
 
 [[package]]
 name = "openmls"
-version = "0.10.0"
+version = "0.10.1"
 dependencies = [
  "itertools",
  "log",
@@ -1793,10 +1793,10 @@ name = "openmls_compat_tests"
 version = "0.1.0"
 dependencies = [
  "ciborium",
+ "openmls 0.10.1",
  "openmls 0.7.1",
  "openmls 0.7.4",
  "openmls 0.8.1",
- "openmls 0.10.0",
  "openmls_basic_credential 0.4.1",
  "openmls_basic_credential 0.5.0",
  "openmls_basic_credential 0.6.0",

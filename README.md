@@ -77,8 +77,8 @@ status, and interoperability requirements.
 
 `openmls_reallyme_provider` implements the OpenMLS provider traits using
 `reallyme-crypto` for HPKE, AEAD, hashing, signatures, and randomness.
-`reallyme-crypto` is pinned to an exact release so that changes to the
-cryptographic backend are explicit and reviewable.
+The provider accepts ReallyMe Crypto 0.5.1 and later 0.5 patch releases. The
+workspace lockfile records the backend version used for release verification.
 
 ```toml
 [dependencies]

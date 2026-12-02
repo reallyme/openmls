@@ -104,7 +104,13 @@ jobs:
           done
           reallyme_packages="$(grep -Eo 'reallyme-crypto[^ ]* v[^ )]+' \
             <<<"${dependency_tree}" | sort -u)"
-          if grep -Ev ' v0\.5\.0$' <<<"${reallyme_packages}"; then
+          reallyme_version="$(awk '$1 == "reallyme-crypto" { print $2 }' <<<"${reallyme_packages}")"
+          if [[ ! "${reallyme_version}" =~ ^v0\.5\.[1-9][0-9]*$ ]]; then
+            echo "::error::ReallyMe Crypto must resolve to 0.5.1 or a later 0.5 patch"
+            exit 1
+          fi
+          if awk -v expected="${reallyme_version}" '$2 != expected { print; mixed = 1 } END { exit !mixed }' \
+            <<<"${reallyme_packages}"; then
             echo "::error::mixed ReallyMe Crypto publication versions entered production"
             exit 1
           fi

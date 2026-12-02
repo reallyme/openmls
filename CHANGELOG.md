@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 0.10.1 (2026-12-02)
+
+### Changed
+
+- Updated the ReallyMe provider to Crypto 0.5.1. Consumers can resolve later
+  compatible 0.5 patch releases, and the workspace lockfile records 0.5.1 for
+  reproducible release builds.
+
 ## 0.10.0 (2026-12-01)
 
 ### Changed
