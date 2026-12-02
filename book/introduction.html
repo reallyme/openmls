@@ -35,7 +35,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-41ded361.js";
+            window.path_to_searchindex_js = "searchindex-0dab46d9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-532909b4.js"></script>
@@ -240,8 +240,8 @@ status, and interoperability requirements.</p>
 <h2 id="provider"><a class="header" href="#provider">Provider</a></h2>
 <p><code>openmls_reallyme_provider</code> implements the OpenMLS provider traits using
 <code>reallyme-crypto</code> for HPKE, AEAD, hashing, signatures, and randomness.
-<code>reallyme-crypto</code> is pinned to an exact release so that changes to the
-cryptographic backend are explicit and reviewable.</p>
+The provider accepts ReallyMe Crypto 0.5.1 and later 0.5 patch releases. The
+workspace lockfile records the backend version used for release verification.</p>
 <pre><code class="language-toml">[dependencies]
 openmls = { git = "https://github.com/reallyme/openmls.git", rev = "&lt;reviewed-commit&gt;", features = ["draft-ietf-mls-pq-ciphersuites"] }
 openmls_reallyme_provider = { git = "https://github.com/reallyme/openmls.git", rev = "&lt;reviewed-commit&gt;", features = ["draft-ietf-mls-pq-ciphersuites"] }
