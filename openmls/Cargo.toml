@@ -1,6 +1,6 @@
 [package]
 name = "openmls"
-version = "0.10.1"
+version = "0.11.0"
 authors = ["OpenMLS Authors"]
 edition = "2021"
 rust-version.workspace = true
@@ -83,6 +83,8 @@ reallyme-provider = [
     # ciphersuite discriminants are defined only in the PQ draft feature.
     "draft-ietf-mls-pq-ciphersuites",
 ]
+# Recognize the private-use suite when the application supplies a matching provider.
+reallyme-slh-dsa = ["openmls_traits/reallyme-slh-dsa"]
 # Compile the KAT regenerators. Opt in when refreshing the bundled JSON test
 # vectors.
 generate-kats = []

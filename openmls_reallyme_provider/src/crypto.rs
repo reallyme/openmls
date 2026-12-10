@@ -38,6 +38,14 @@ use reallyme_crypto::{
     },
     sha2,
 };
+#[cfg(feature = "reallyme-slh-dsa")]
+use reallyme_crypto::{
+    core::contract_constants::slh_dsa::{
+        SLH_DSA_192S_SIGNATURE_LEN, SLH_DSA_192_PUBLIC_KEY_LEN, SLH_DSA_192_SECRET_KEY_LEN,
+    },
+    operations::signature as crypto_signature,
+    Algorithm,
+};
 use tls_codec::SecretVLBytes;
 use zeroize::Zeroizing;
 
@@ -46,6 +54,8 @@ use crate::{hpke, kdf, random};
 const ED25519_PRIVATE_KEY_LENGTH: usize = 32;
 const ED25519_PUBLIC_KEY_LENGTH: usize = 32;
 const ED25519_SIGNATURE_LENGTH: usize = 64;
+#[cfg(feature = "reallyme-slh-dsa")]
+const SLH_DSA_ALGORITHM: Algorithm = Algorithm::SlhDsaSha2_192s;
 
 #[cfg(not(all(feature = "wasm", target_arch = "wasm32", not(feature = "native"))))]
 pub(crate) fn generate_signature_keypair() -> Result<(Zeroizing<Vec<u8>>, Vec<u8>), CryptoError> {
@@ -166,8 +176,9 @@ impl OpenMlsCrypto for CryptoProvider {
                 | Ciphersuite::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65
                 | Ciphersuite::MLS_192_MLKEM1024_AES256GCM_SHA384_P384
                 | Ciphersuite::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87
-                | Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT
                 | Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384 => return Ok(()),
+                #[cfg(feature = "reallyme-slh-dsa")]
+                Ciphersuite::MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S => return Ok(()),
                 _ => {}
             }
         }
@@ -184,8 +195,9 @@ impl OpenMlsCrypto for CryptoProvider {
                 Ciphersuite::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65,
                 Ciphersuite::MLS_192_MLKEM1024_AES256GCM_SHA384_P384,
                 Ciphersuite::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87,
-                Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT,
                 Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384,
+                #[cfg(feature = "reallyme-slh-dsa")]
+                Ciphersuite::MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S,
             ]
         }
         #[cfg(not(feature = "draft-ietf-mls-pq-ciphersuites"))]
@@ -302,6 +314,21 @@ impl OpenMlsCrypto for CryptoProvider {
             SignatureScheme::MLDSA87 => generate_ml_dsa_87_keypair()
                 .map(|(public, mut private)| (core::mem::take(&mut *private), public))
                 .map_err(|_| CryptoError::InsufficientRandomness),
+            #[cfg(feature = "reallyme-slh-dsa")]
+            SignatureScheme::SLHDSASHA2192S => {
+                let mut pair =
+                    crypto_signature::generate_key_pair(SLH_DSA_ALGORITHM).map_err(|error| {
+                        match error {
+                            reallyme_crypto::CryptoError::PROVIDER_RANDOMNESS_UNAVAILABLE => {
+                                CryptoError::InsufficientRandomness
+                            }
+                            _ => CryptoError::CryptoLibraryError,
+                        }
+                    })?;
+                // Transfer the existing allocation to the MLS caller. The suite signer
+                // places the buffer in a SecretBox before retaining the key.
+                Ok((core::mem::take(&mut *pair.secret_key), pair.public_key))
+            }
             _ => Err(CryptoError::UnsupportedSignatureScheme),
         }
     }
@@ -352,6 +379,17 @@ impl OpenMlsCrypto for CryptoProvider {
                 verify_ml_dsa_87(public_key, data, signature)
                     .map_err(|_| CryptoError::InvalidSignature)
             }
+            #[cfg(feature = "reallyme-slh-dsa")]
+            SignatureScheme::SLHDSASHA2192S => {
+                if public_key.len() != SLH_DSA_192_PUBLIC_KEY_LEN {
+                    return Err(CryptoError::InvalidPublicKey);
+                }
+                if signature.len() != SLH_DSA_192S_SIGNATURE_LEN {
+                    return Err(CryptoError::InvalidSignature);
+                }
+                crypto_signature::verify(SLH_DSA_ALGORITHM, public_key, data, signature)
+                    .map_err(|_| CryptoError::InvalidSignature)
+            }
             _ => Err(CryptoError::UnsupportedSignatureScheme),
         }
     }
@@ -388,6 +426,16 @@ impl OpenMlsCrypto for CryptoProvider {
                     return Err(CryptoError::InvalidLength);
                 }
                 sign_ml_dsa_87(key, data).map_err(|_| CryptoError::SigningError)
+            }
+            #[cfg(feature = "reallyme-slh-dsa")]
+            SignatureScheme::SLHDSASHA2192S => {
+                if key.len() != SLH_DSA_192_SECRET_KEY_LEN {
+                    return Err(CryptoError::InvalidLength);
+                }
+                // MLS supplies the domain-separated SignContent bytes. Pass them
+                // unchanged to pure FIPS 205 signing with an empty context.
+                crypto_signature::sign(SLH_DSA_ALGORITHM, key, data)
+                    .map_err(|_| CryptoError::SigningError)
             }
             _ => Err(CryptoError::UnsupportedSignatureScheme),
         }

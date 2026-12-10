@@ -105,8 +105,8 @@ jobs:
           reallyme_packages="$(grep -Eo 'reallyme-crypto[^ ]* v[^ )]+' \
             <<<"${dependency_tree}" | sort -u)"
           reallyme_version="$(awk '$1 == "reallyme-crypto" { print $2 }' <<<"${reallyme_packages}")"
-          if [[ ! "${reallyme_version}" =~ ^v0\.5\.[1-9][0-9]*$ ]]; then
-            echo "::error::ReallyMe Crypto must resolve to 0.5.1 or a later 0.5 patch"
+          if [[ ! "${reallyme_version}" =~ ^v0\.5\.([5-9]|[1-9][0-9]+)$ ]]; then
+            echo "::error::ReallyMe Crypto must resolve to 0.5.5 or a later 0.5 patch"
             exit 1
           fi
           if awk -v expected="${reallyme_version}" '$2 != expected { print; mixed = 1 } END { exit !mixed }' \
@@ -118,6 +118,8 @@ jobs:
         run: cargo check -p openmls_reallyme_provider --all-targets --all-features --locked
       - name: Check the production WASM feature surface
         run: cargo check -p openmls_reallyme_provider --target wasm32-unknown-unknown --no-default-features --features wasm,draft-ietf-mls-pq-ciphersuites --locked
+      - name: Check the optional SLH-DSA WASM backend
+        run: cargo check -p openmls_reallyme_provider --target wasm32-unknown-unknown --no-default-features --features wasm,reallyme-slh-dsa --locked
       - name: Reject unified native and WASM backends on wasm32
         shell: bash
         run: |

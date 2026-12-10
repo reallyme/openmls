@@ -148,9 +148,7 @@ impl OpenMlsCrypto for CryptoProvider {
             Ciphersuite::MLS_128_MLKEM768P256_AES128GCM_SHA256_P256,
             #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
             Ciphersuite::MLS_128_MLKEM768P256_AES256GCM_SHA384_P256,
-            // `MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT`, the
-            // `MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384` ReallyMe
-            // private-use compatibility variant, and
+            // `MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384` and
             // `MLS_192_MLKEM1024_AES256GCM_SHA384_P384` are not supported:
             // libcrux has no ECDSA P-384 implementation yet.
             Ciphersuite::MLS_128_DHKEMP256_AES128GCM_SHA256_P256,
@@ -663,8 +661,9 @@ fn hpke_kdf(kdf: HpkeKdfType) -> hpke_rs_crypto::types::KdfAlgorithm {
 
 /// The HPKE configuration of `MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519`
 /// (0x004D). No draft-ietf-mls-pq-ciphersuites suite uses this combination
-/// (TBD1 uses AES-128-GCM, TBD9 HKDF-SHA384), so matching on it only affects
-/// the legacy suite.
+/// (`MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519` uses AES-128-GCM and
+/// `MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44` uses HKDF-SHA384),
+/// so matching on it only affects the legacy suite.
 #[cfg(feature = "legacy-pq-key-derivation")]
 fn is_legacy_xwing_config(config: &HpkeConfig) -> bool {
     matches!(
@@ -890,7 +889,7 @@ mod tests {
         // ECDSA P-384), but its HPKE KEM is.
         assert_derived_keypair(
             &provider,
-            Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT,
+            Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384,
             "14c036a5e3c4af452baccdcd62cf818f250607076c299636e5c8074b3c757df1",
             "0ba4a1ff718a4444da0016d59f449e28d8abdeac107ee105e5ac0dc1e8219b37",
             "2fa438cda8bdfa993e8286a31a3c7d90766dacd114131cd5dfecf466eab936e3",

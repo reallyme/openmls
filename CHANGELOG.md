@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+## 0.11.0 (2026-12-10)
+
+This release builds on upstream OpenMLS commit
+[`711d28ea5279`](https://github.com/openmls/openmls/commit/711d28ea5279f5ba27d6563a5ce84927e18e1f0f)
+with the upstream backports listed below.
+
+### Added
+
+- Added the opt-in `reallyme-slh-dsa` feature for a private-use MLS suite with ML-KEM-768 and SLH-DSA-SHA2-192s.
+- Enabled the existing MLS ciphersuite `0x0007` with classical P-384 HPKE and signatures in the RustCrypto provider ([#2349](https://github.com/openmls/openmls/pull/2349)).
+
+### Changed
+
+- Adopted the eleven MLS wire codepoints from [PQ ciphersuites draft-08](https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08) and removed the duplicate private-use ML-KEM-1024/P-384 mapping. Recreate groups and KeyPackages that used the replaced codepoints ([#2354](https://github.com/openmls/openmls/pull/2354)).
+- Raised the ReallyMe Crypto minimum to [0.5.5](https://github.com/reallyme/crypto/releases/tag/v0.5.5), which addresses a timing side channel in ML-DSA key generation and signing on Arm Cortex-M3.
+
+### Fixed
+
+- Evict the oldest epoch when the resumption PSK store fills, including stores restored from older releases ([#2229](https://github.com/openmls/openmls/pull/2229)).
+
 ## 0.10.1 (2026-12-02)
 
 ### Changed

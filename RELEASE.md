@@ -58,12 +58,12 @@ Do not use `--all-features` for the `cargo deny` release gate: that would enable
 `interop-tests`, `mls-flow-tests`, and `test-utils`, which are test adapters,
 not production inputs.
 
-The ReallyMe Crypto 0.5.0 configuration enables the following HPKE components:
+The ReallyMe Crypto 0.5.5 configuration enables the following HPKE components:
 ML-KEM-768, ML-KEM-1024, ML-KEM-1024/P-384, X-Wing, HKDF-SHA256,
 HKDF-SHA384, AES-256-GCM, and ChaCha20-Poly1305 where required. Release checks
-must show that the production graph contains only those HPKE components, does
-not expose deterministic test-vector APIs, and uses exactly version 0.5.0 for
-every `reallyme-crypto` crate.
+must show that the production graph contains only those HPKE components and
+excludes deterministic test-vector APIs. The release lockfile must resolve
+every `reallyme-crypto` crate to 0.5.5.
 
 The provider uses the published `reallyme-crypto-hpke` crate with its
 `openmls` feature and default features disabled. The production HPKE graph
@@ -74,9 +74,9 @@ must pass against the registry dependency before changing the baseline.
 
 ## Draft Suites
 
-The standards-tracking PQ suites remain IETF draft material. The seven ReallyMe
-provider suites use the provisional and compatibility values documented in
-[PQ_MLS_SUITES.md](PQ_MLS_SUITES.md).
+The standards-tracking PQ suites use draft-08 codepoints. The ReallyMe provider
+also supports the legacy X-Wing ciphersuite and the opt-in SLH-DSA suite. See
+[PQ_MLS_SUITES.md](PQ_MLS_SUITES.md) for the wire mappings.
 
 Enable these suites only when every participating implementation pins the same
 fork revision and suite registry. Do not advertise them to arbitrary public MLS
@@ -85,8 +85,9 @@ and vectors before replacing any provisional value with a final assignment.
 
 ## Dependency Changes
 
-The provider pins `reallyme-crypto` exactly because cryptographic behavior is
-part of the reviewed surface. Upgrading that dependency is a release event. The
+The provider requires the reviewed `reallyme-crypto` version as its minimum and
+allows compatible patch releases. The release lockfile pins the exact versions
+used for verification. Upgrading that dependency is a release event. The
 release evidence should explain the change, include focused interoperability
 and MLS-flow results for every supported ciphersuite, and identify any affected
 serialization, storage, credential, or FFI boundary.

@@ -19,7 +19,7 @@ openmls = { workspace = true, optional = true }
 openmls_libcrux_crypto = { workspace = true, optional = true }
 # Allow compatible Crypto 0.5 patches. The workspace lockfile records the
 # release tested by the MLS interoperability and conformance gates.
-reallyme-crypto = { version = "~0.5.1", default-features = false, optional = true, features = [
+reallyme-crypto = { version = "~0.5.5", default-features = false, optional = true, features = [
     "aes",
     "chacha20-poly1305",
     "csprng",
@@ -33,8 +33,8 @@ reallyme-crypto = { version = "~0.5.1", default-features = false, optional = tru
     "x-wing",
 ] }
 # The narrow crate profile supplies the Rust HPKE API without ProtoJSON.
-crypto_hpke = { package = "reallyme-crypto-hpke", version = "~0.5.1", default-features = false, optional = true, features = ["openmls"] }
-reallyme_crypto_sha3 = { package = "reallyme-crypto-sha3", version = "~0.5.1", optional = true }
+crypto_hpke = { package = "reallyme-crypto-hpke", version = "~0.5.5", default-features = false, optional = true, features = ["openmls"] }
+reallyme_crypto_sha3 = { package = "reallyme-crypto-sha3", version = "~0.5.5", optional = true }
 secrecy = "0.10.3"
 thiserror = { workspace = true }
 tls_codec = { workspace = true }
@@ -72,6 +72,12 @@ draft-ietf-mls-pq-ciphersuites = [
     "openmls?/draft-ietf-mls-pq-ciphersuites",
     "openmls_libcrux_crypto?/draft-ietf-mls-pq-ciphersuites",
 ]
+reallyme-slh-dsa = [
+    "draft-ietf-mls-pq-ciphersuites",
+    "openmls_traits/reallyme-slh-dsa",
+    "openmls?/reallyme-slh-dsa",
+    "reallyme-crypto?/slh-dsa",
+]
 targeted-messages-draft = [
     "openmls_traits/targeted-messages-draft",
     "openmls?/targeted-messages-draft",
@@ -103,7 +109,7 @@ hex = "0.4"
 # Deterministic KEM entry points must never be a downstream-selectable provider
 # feature. Feature unification exposes them only while compiling this crate's
 # test targets; normal consumers retain the production ReallyMe API surface.
-reallyme-crypto = { version = "~0.5.1", default-features = false, features = [
+reallyme-crypto = { version = "~0.5.5", default-features = false, features = [
     "ml-kem-1024",
     "ml-kem-768",
     "test-vectors",

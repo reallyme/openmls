@@ -220,9 +220,16 @@ pub fn openmls_test(_attr: TokenStream, item: TokenStream) -> TokenStream {
         // Keep these values explicit. This is a conformance lane for the
         // provider's reviewed suite allowlist, so silently discovering or
         // broadening it would defeat the purpose of the test expansion.
-        let reallyme_ciphersuites = [0x004d_u16, 0x004e, 0x0051, 0x0042, 0x0907, 0xf052, 0xf043];
-        for val in reallyme_ciphersuites {
-            let ciphersuite = Ciphersuite::try_from(val).expect("reviewed ciphersuite codepoint");
+        let reallyme_ciphersuites = [
+            Ciphersuite::MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519,
+            Ciphersuite::MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519,
+            Ciphersuite::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65,
+            Ciphersuite::MLS_192_MLKEM1024_AES256GCM_SHA384_P384,
+            Ciphersuite::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87,
+            Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384,
+        ];
+        for ciphersuite in reallyme_ciphersuites {
+            let val = u16::from(ciphersuite);
             let ciphersuite_name = format!("{ciphersuite:?}");
             let name = format_ident!("{}_reallyme_{}", fn_name, ciphersuite_name);
             let test_fun = quote! {

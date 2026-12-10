@@ -18,7 +18,7 @@ const KEMS: [(Ciphersuite, HpkeKemType, usize); 2] = [
         1184 + 65,
     ),
     (
-        Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT,
+        Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384,
         HpkeKemType::MlKem1024P384,
         1568 + 97,
     ),
@@ -37,7 +37,7 @@ fn supported_ciphersuites() {
 
     // libcrux has no ECDSA P-384.
     for cs in [
-        Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT,
+        Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384,
         Ciphersuite::MLS_192_MLKEM1024_AES256GCM_SHA384_P384,
     ] {
         assert!(libcrux.supports(cs).is_err(), "{cs}");

@@ -9,6 +9,8 @@
 //! ReallyMe X-Wing suite and selected draft ML-KEM-1024 profiles. Keeping the
 //! provider narrow prevents an application from silently negotiating a suite
 //! that has not passed ReallyMe's conformance and interoperability testing.
+//! The `reallyme-slh-dsa` feature adds a private-use suite with ML-KEM-768 and
+//! SLH-DSA-SHA2-192s for deployments that agree on its wire identifiers.
 
 #![forbid(unsafe_code)]
 

@@ -662,6 +662,7 @@ pub mod store {
     pub(crate) struct ResumptionPskStore {
         max_number_of_secrets: usize,
         resumption_psk: Vec<(GroupEpoch, ResumptionPskSecret)>,
+        // Retain the serialized cursor for existing storage providers and snapshots.
         cursor: usize,
     }
 
@@ -683,11 +684,17 @@ pub mod store {
             let item = (epoch, resumption_psk);
             if self.resumption_psk.len() < self.max_number_of_secrets {
                 self.resumption_psk.push(item);
-                self.cursor += 1;
-            } else {
-                self.cursor += 1;
-                self.cursor %= self.resumption_psk.len();
-                self.resumption_psk[self.cursor] = item;
+                self.cursor = self.resumption_psk.len();
+            } else if let Some((index, oldest)) = self
+                .resumption_psk
+                .iter_mut()
+                .enumerate()
+                .min_by_key(|(_, (epoch, _))| *epoch)
+            {
+                // Older stores could overwrite a newer slot on the first wrap.
+                // Use the stored epochs to recover the correct eviction order.
+                *oldest = item;
+                self.cursor = index;
             }
         }
 
@@ -705,6 +712,67 @@ pub mod store {
     impl ResumptionPskStore {
         pub(crate) fn cursor(&self) -> usize {
             self.cursor
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        use crate::ciphersuite::Secret;
+
+        fn secret_for(epoch: u64) -> ResumptionPskSecret {
+            ResumptionPskSecret {
+                secret: Secret::from_slice(&epoch.to_be_bytes()),
+            }
+        }
+
+        #[test]
+        fn disabled_store_discards_entries() {
+            let mut store = ResumptionPskStore::new(0);
+            store.add(0.into(), secret_for(0));
+            assert!(store.get(0.into()).is_none());
+        }
+
+        #[test]
+        fn overflow_evicts_oldest_from_the_first_wrap() {
+            for capacity in 1..=5_u64 {
+                let mut store = ResumptionPskStore::new(usize::try_from(capacity).unwrap());
+
+                for epoch in 0..capacity {
+                    store.add(epoch.into(), secret_for(epoch));
+                }
+
+                for oldest in 0..=capacity {
+                    let newest = oldest.checked_add(capacity).unwrap();
+                    store.add(newest.into(), secret_for(newest));
+                    assert!(store.get(oldest.into()).is_none());
+                    for retained in oldest.checked_add(1).unwrap()..=newest {
+                        assert!(store.get(retained.into()).is_some());
+                    }
+                }
+            }
+        }
+
+        #[test]
+        fn restored_legacy_store_evicts_the_oldest_epoch() {
+            // The previous implementation overwrote epoch 1 with epoch 4.
+            let legacy = ResumptionPskStore {
+                max_number_of_secrets: 4,
+                resumption_psk: [0, 4, 2, 3]
+                    .into_iter()
+                    .map(|epoch| (epoch.into(), secret_for(epoch)))
+                    .collect(),
+                cursor: 1,
+            };
+            let encoded = serde_json::to_vec(&legacy).unwrap();
+            let mut store: ResumptionPskStore = serde_json::from_slice(&encoded).unwrap();
+
+            store.add(5.into(), secret_for(5));
+
+            assert!(store.get(0.into()).is_none());
+            for retained in 2..=5 {
+                assert!(store.get(retained.into()).is_some());
+            }
         }
     }
 }

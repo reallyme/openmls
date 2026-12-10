@@ -22,29 +22,28 @@ this fork to add post-quantum MLS ciphersuites backed by
 [`reallyme-crypto`](https://github.com/reallyme/crypto), while staying close to
 upstream OpenMLS.
 
-The fork currently supports seven PQ ciphersuites. The cryptographic backend is
-pinned to an exact release, and changes to cryptographic dependencies or
-provisional ciphersuite mappings go through the fork's release review.
+The ReallyMe provider supports six PQ ciphersuites with an opt-in SLH-DSA suite.
+The workspace lockfile pins the cryptographic backend used for release review.
 
 ## Post-Quantum Ciphersuites
 
-Enable `draft-ietf-mls-pq-ciphersuites` to make the seven PQ ciphersuites
-available.
+Enable `draft-ietf-mls-pq-ciphersuites` to make the ReallyMe provider's six
+post-quantum ciphersuites available.
 
-Five suites track
-[Post-Quantum and Post-Quantum/Traditional Hybrid Ciphersuites for MLS](https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites/).
-They use AES-256-GCM with SHA-384. The remaining two preserve the X-Wing and
-ReallyMe private-use mappings used by existing deployments.
+Five suites follow
+[ML-KEM and Hybrid Cipher Suites for MLS, draft-08](https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08).
+They use AES-256-GCM with SHA-384. The provider also supports upstream
+OpenMLS's legacy X-Wing suite.
 
 | Ciphersuite | Key establishment | Signature | Wire |
 |---|---|---|---:|
 | **X-Wing compatibility** | ML-KEM-768 + X25519 | Ed25519 | `0x004d` |
-| **ML-KEM-768 PQ** | ML-KEM-768 | ML-DSA-65 | `0x0051` |
-| **ML-KEM-1024 PQ** | ML-KEM-1024 | ML-DSA-87 | `0x0907` |
-| **ML-KEM-768/X25519 hybrid** | ML-KEM-768 + X25519 | Ed25519 | `0x004e` |
-| **ML-KEM-1024/P-384 draft hybrid** | ML-KEM-1024 + P-384 | P-384 | `0xf052` |
-| **ML-KEM-1024/P-384 ReallyMe compatibility** | ML-KEM-1024 + P-384 | P-384 | `0xf043` |
-| **ML-KEM-1024 + P-384 signature** | ML-KEM-1024 | P-384 | `0x0042` |
+| **ML-KEM-768 PQ** | ML-KEM-768 | ML-DSA-65 | `0x0021` |
+| **ML-KEM-1024 PQ** | ML-KEM-1024 | ML-DSA-87 | `0x0022` |
+| **ML-KEM-768/X25519 hybrid** | ML-KEM-768 + X25519 | Ed25519 | `0x0011` |
+| **ML-KEM-1024/P-384 hybrid** | ML-KEM-1024 + P-384 | P-384 | `0x0014` |
+| **ML-KEM-1024 + P-384 signature** | ML-KEM-1024 | P-384 | `0x0017` |
+| **SLH-DSA private use** (`reallyme-slh-dsa`) | ML-KEM-768 | SLH-DSA-SHA2-192s | `0xf053` |
 
 <details>
 <summary>Rust ciphersuite variants</summary>
@@ -55,16 +54,19 @@ ReallyMe private-use mappings used by existing deployments.
 | ML-KEM-768 PQ | `MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65` |
 | ML-KEM-1024 PQ | `MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87` |
 | ML-KEM-1024 + P-384 signature | `MLS_192_MLKEM1024_AES256GCM_SHA384_P384` |
-| ML-KEM-1024/P-384 draft hybrid | `MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT` |
-| ML-KEM-1024/P-384 ReallyMe compatibility | `MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384` |
+| ML-KEM-1024/P-384 hybrid | `MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384` |
 | ML-KEM-768/X25519 hybrid | `MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519` |
+| SLH-DSA private use | `MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S` |
 
 </details>
 
-These identifiers do not yet have final IANA MLS assignments. The
-ML-KEM-1024/P-384 draft suite uses upstream's provisional `0xf052` assignment;
-the ReallyMe compatibility variant retains private-use `0xf043` so existing
-groups are not silently remapped.
+The draft-08 codepoints supersede this fork's previous provisional values.
+Groups and KeyPackages using the replaced wire values must be recreated.
+
+Enable `openmls_reallyme_provider/reallyme-slh-dsa` to opt in to the hash-based
+signature suite. Every peer in an SLH-DSA group must support the same private-use
+mapping. Each SLH-DSA-SHA2-192s signature adds 16,224 bytes to an MLS message
+carrying that signature.
 
 Until final assignments are available, communicating implementations must agree
 on the ciphersuite identifiers they use. Pinning the same fork revision ensures
@@ -77,7 +79,7 @@ status, and interoperability requirements.
 
 `openmls_reallyme_provider` implements the OpenMLS provider traits using
 `reallyme-crypto` for HPKE, AEAD, hashing, signatures, and randomness.
-The provider accepts ReallyMe Crypto 0.5.1 and later 0.5 patch releases. The
+The provider accepts ReallyMe Crypto 0.5.5 and later 0.5 patch releases. The
 workspace lockfile records the backend version used for release verification.
 
 ```toml

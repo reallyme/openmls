@@ -112,6 +112,9 @@ pub enum SignatureScheme {
     /// ML-DSA87
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
     MLDSA87 = 0x0906,
+    /// Pure SLH-DSA-SHA2-192s with an empty context, using the IANA TLS SignatureScheme value.
+    #[cfg(feature = "reallyme-slh-dsa")]
+    SLHDSASHA2192S = 0x0913,
 }
 
 impl TryFrom<u16> for SignatureScheme {
@@ -130,6 +133,8 @@ impl TryFrom<u16> for SignatureScheme {
             0x0905 => Ok(SignatureScheme::MLDSA65),
             #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
             0x0906 => Ok(SignatureScheme::MLDSA87),
+            #[cfg(feature = "reallyme-slh-dsa")]
+            0x0913 => Ok(SignatureScheme::SLHDSASHA2192S),
             _ => Err(format!("Unsupported SignatureScheme: {value}")),
         }
     }
@@ -481,103 +486,98 @@ pub enum Ciphersuite {
 
     /// ML-KEM768 + X25519 (XWing) | AES-GCM128 | SHA2-256 | Ed25519
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD1 (provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519 = 0x004F,
+    MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519 = 0x0010,
 
     /// ML-KEM768 + X25519 (XWing) | AES-GCM256 | SHA2-384 | Ed25519
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD2 (provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519 = 0x004E,
+    MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519 = 0x0011,
 
     /// ML-KEM768 + P-256 | AES-GCM128 | SHA2-256 | EcDSA P256
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD3 (custom provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_128_MLKEM768P256_AES128GCM_SHA256_P256 = 0xF050,
+    MLS_128_MLKEM768P256_AES128GCM_SHA256_P256 = 0x0012,
 
     /// ML-KEM768 + P-256 | AES-GCM256 | SHA2-384 | EcDSA P256
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD4 (custom provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_128_MLKEM768P256_AES256GCM_SHA384_P256 = 0xF051,
-
-    /// ML-KEM1024 + P-384 | AES-GCM256 | SHA2-384 | EcDSA P384
-    ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD5 (custom provisional code point)
-    ///
-    /// The ReallyMe provider supports this suite. The two upstream providers
-    /// do not: libcrux has no ECDSA P-384 implementation and the RustCrypto
-    /// HPKE backend has no ML-KEM1024 + P-384 hybrid KEM.
-    ///
-    /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
-    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT = 0xF052,
+    MLS_128_MLKEM768P256_AES256GCM_SHA384_P256 = 0x0013,
 
     /// ML-KEM1024 + P-384 | AES-GCM256 | SHA2-384 | ECDSA P-384
     ///
-    /// ReallyMe private-use assignment retained for wire compatibility with
-    /// groups created before the upstream draft suite was introduced.
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
+    ///
+    /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384 = 0xf043,
+    MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384 = 0x0014,
 
     /// ML-KEM768 | AES-GCM256 | SHA2-384 | Ed25519
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD6 (custom provisional code point, kept from the
-    /// former AIR_128_MLKEM768_AES256GCM_SHA384_Ed25519 ciphersuite for backwards compatibility)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519 = 0xF042,
+    MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519 = 0x0015,
 
     /// ML-KEM768 | AES-GCM256 | SHA2-384 | EcDSA P256
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD7 (provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_128_MLKEM768_AES256GCM_SHA384_P256 = 0x0050,
+    MLS_128_MLKEM768_AES256GCM_SHA384_P256 = 0x0016,
 
     /// ML-KEM1024 | AES-GCM256 | SHA2-384 | EcDSA P384
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD8 (provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_192_MLKEM1024_AES256GCM_SHA384_P384 = 0x0042,
+    MLS_192_MLKEM1024_AES256GCM_SHA384_P384 = 0x0017,
 
     /// ML-KEM768 + X25519 (XWing) | Chacha20Poly1305 | SHA2-384 | ML-DSA44
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD9 (provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44 = 0x0052,
+    MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44 = 0x0020,
 
     /// ML-KEM768 | AES-GCM256 | SHA2-384 | ML-DSA65
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD10 (provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65 = 0x0051,
+    MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65 = 0x0021,
 
     /// ML-KEM1024 | AES-GCM256 | SHA2-384 | ML-DSA87
     ///
-    /// [draft-ietf-mls-pq-ciphersuites] TBD11 (provisional code point)
+    /// Defined in [draft-ietf-mls-pq-ciphersuites].
     ///
     /// [draft-ietf-mls-pq-ciphersuites]: https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87 = 0x0907,
+    MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87 = 0x0022,
+
+    /// ML-KEM768 | AES-GCM256 | SHA2-384 | SLH-DSA-SHA2-192s
+    ///
+    /// Private-use ciphersuite for ReallyMe deployments that agree on the
+    /// exact wire mapping. See the fork's `PQ_MLS_SUITES.md`.
+    #[cfg(feature = "reallyme-slh-dsa")]
+    MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S = 0xF053,
 }
 
 impl core::fmt::Display for Ciphersuite {
@@ -715,7 +715,6 @@ impl Ciphersuite {
             Self::MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519        => (XWingKemDraft6, HkdfSha384, Aes256Gcm,        Sha2_384, ED25519),
             Self::MLS_128_MLKEM768P256_AES128GCM_SHA256_P256             => (MlKem768P256,   HkdfSha256, Aes128Gcm,        Sha2_256, ECDSA_SECP256R1_SHA256),
             Self::MLS_128_MLKEM768P256_AES256GCM_SHA384_P256             => (MlKem768P256,   HkdfSha384, Aes256Gcm,        Sha2_384, ECDSA_SECP256R1_SHA256),
-            Self::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT      => (MlKem1024P384,  HkdfSha384, Aes256Gcm,        Sha2_384, ECDSA_SECP384R1_SHA384),
             Self::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384            => (MlKem1024P384,  HkdfSha384, Aes256Gcm,        Sha2_384, ECDSA_SECP384R1_SHA384),
             Self::MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519              => (MlKem768,       HkdfSha384, Aes256Gcm,        Sha2_384, ED25519),
             Self::MLS_128_MLKEM768_AES256GCM_SHA384_P256                 => (MlKem768,       HkdfSha384, Aes256Gcm,        Sha2_384, ECDSA_SECP256R1_SHA256),
@@ -723,6 +722,8 @@ impl Ciphersuite {
             Self::MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44 => (XWingKemDraft6, HkdfSha384, ChaCha20Poly1305, Sha2_384, MLDSA44),
             Self::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65              => (MlKem768,       HkdfSha384, Aes256Gcm,        Sha2_384, MLDSA65),
             Self::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87             => (MlKem1024,      HkdfSha384, Aes256Gcm,        Sha2_384, MLDSA87),
+            #[cfg(feature = "reallyme-slh-dsa")]
+            Self::MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S       => (MlKem768,       HkdfSha384, Aes256Gcm,        Sha2_384, SLHDSASHA2192S),
             // Listed explicitly rather than `_`, so that a ciphersuite missing
             // from both tables is a compile error instead of endless recursion.
             Self::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519
@@ -743,18 +744,19 @@ impl Ciphersuite {
         Some(match v {
             0x004D => Self::MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519,
             0x0906 => Self::MLS_256_MLKEM1024_AES256GCM_SHA512_MLDSA87,
-            0x004F => Self::MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519,
-            0x004E => Self::MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519,
-            0xF050 => Self::MLS_128_MLKEM768P256_AES128GCM_SHA256_P256,
-            0xF051 => Self::MLS_128_MLKEM768P256_AES256GCM_SHA384_P256,
-            0xF052 => Self::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT,
-            0xf043 => Self::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384,
-            0xF042 => Self::MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519,
-            0x0050 => Self::MLS_128_MLKEM768_AES256GCM_SHA384_P256,
-            0x0042 => Self::MLS_192_MLKEM1024_AES256GCM_SHA384_P384,
-            0x0052 => Self::MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44,
-            0x0051 => Self::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65,
-            0x0907 => Self::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87,
+            0x0010 => Self::MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519,
+            0x0011 => Self::MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519,
+            0x0012 => Self::MLS_128_MLKEM768P256_AES128GCM_SHA256_P256,
+            0x0013 => Self::MLS_128_MLKEM768P256_AES256GCM_SHA384_P256,
+            0x0014 => Self::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384,
+            0x0015 => Self::MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519,
+            0x0016 => Self::MLS_128_MLKEM768_AES256GCM_SHA384_P256,
+            0x0017 => Self::MLS_192_MLKEM1024_AES256GCM_SHA384_P384,
+            0x0020 => Self::MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44,
+            0x0021 => Self::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65,
+            0x0022 => Self::MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87,
+            #[cfg(feature = "reallyme-slh-dsa")]
+            0xF053 => Self::MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S,
             _ => return None,
         })
     }
@@ -855,11 +857,47 @@ mod tests {
         }
 
         // Update when adding a ciphersuite.
-        let expected = if cfg!(feature = "draft-ietf-mls-pq-ciphersuites") {
+        let expected = if cfg!(feature = "reallyme-slh-dsa") {
             21
+        } else if cfg!(feature = "draft-ietf-mls-pq-ciphersuites") {
+            20
         } else {
             7
         };
         assert_eq!(decoded, expected);
+    }
+
+    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
+    #[test]
+    fn pq_ciphersuites_match_draft_08() {
+        use Ciphersuite::*;
+
+        // Values from Table 1 of draft-ietf-mls-pq-ciphersuites-08.
+        let assignments = [
+            (0x0010, MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519),
+            (0x0011, MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519),
+            (0x0012, MLS_128_MLKEM768P256_AES128GCM_SHA256_P256),
+            (0x0013, MLS_128_MLKEM768P256_AES256GCM_SHA384_P256),
+            (0x0014, MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384),
+            (0x0015, MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519),
+            (0x0016, MLS_128_MLKEM768_AES256GCM_SHA384_P256),
+            (0x0017, MLS_192_MLKEM1024_AES256GCM_SHA384_P384),
+            (
+                0x0020,
+                MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44,
+            ),
+            (0x0021, MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65),
+            (0x0022, MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87),
+        ];
+        for (code_point, suite) in assignments {
+            assert_eq!(Ciphersuite::try_from(code_point), Ok(suite));
+        }
+
+        for retired in [
+            0x0042, 0x004e, 0x004f, 0x0050, 0x0051, 0x0052, 0x0907, 0xf042, 0xf043, 0xf050, 0xf051,
+            0xf052,
+        ] {
+            assert!(Ciphersuite::try_from(retired).is_err(), "{retired:#06x}");
+        }
     }
 }

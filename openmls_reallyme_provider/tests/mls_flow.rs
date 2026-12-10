@@ -271,6 +271,12 @@ fn complete_mlkem768_ml_dsa_65_mls_flow() {
     complete_mls_flow(Ciphersuite::MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65);
 }
 
+#[cfg(feature = "reallyme-slh-dsa")]
+#[test]
+fn complete_mlkem768_slh_dsa_mls_flow() {
+    complete_mls_flow(Ciphersuite::MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S);
+}
+
 #[test]
 fn complete_mlkem1024_p384_signature_mls_flow() {
     complete_mls_flow(Ciphersuite::MLS_192_MLKEM1024_AES256GCM_SHA384_P384);
@@ -284,9 +290,4 @@ fn complete_mlkem1024_ml_dsa_87_mls_flow() {
 #[test]
 fn complete_hybrid_mlkem1024_p384_mls_flow() {
     complete_mls_flow(Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384);
-}
-
-#[test]
-fn complete_draft_hybrid_mlkem1024_p384_mls_flow() {
-    complete_mls_flow(Ciphersuite::MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT);
 }
