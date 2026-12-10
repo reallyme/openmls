@@ -36,7 +36,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-0dab46d9.js";
+            window.path_to_searchindex_js = "searchindex-3ebd27c6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-532909b4.js"></script>
@@ -184,16 +184,15 @@ Messaging Layer Security protocol defined in
 this fork to add post-quantum MLS ciphersuites backed by
 <a href="https://github.com/reallyme/crypto"><code>reallyme-crypto</code></a>, while staying close to
 upstream OpenMLS.</p>
-<p>The fork currently supports seven PQ ciphersuites. The cryptographic backend is
-pinned to an exact release, and changes to cryptographic dependencies or
-provisional ciphersuite mappings go through the fork’s release review.</p>
+<p>The ReallyMe provider supports six PQ ciphersuites with an opt-in SLH-DSA suite.
+The workspace lockfile pins the cryptographic backend used for release review.</p>
 <h2 id="post-quantum-ciphersuites"><a class="header" href="#post-quantum-ciphersuites">Post-Quantum Ciphersuites</a></h2>
-<p>Enable <code>draft-ietf-mls-pq-ciphersuites</code> to make the seven PQ ciphersuites
-available.</p>
-<p>Five suites track
-<a href="https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites/">Post-Quantum and Post-Quantum/Traditional Hybrid Ciphersuites for MLS</a>.
-They use AES-256-GCM with SHA-384. The remaining two preserve the X-Wing and
-ReallyMe private-use mappings used by existing deployments.</p>
+<p>Enable <code>draft-ietf-mls-pq-ciphersuites</code> to make the ReallyMe provider’s six
+post-quantum ciphersuites available.</p>
+<p>Five suites follow
+<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08">ML-KEM and Hybrid Cipher Suites for MLS, draft-08</a>.
+They use AES-256-GCM with SHA-384. The provider also supports upstream
+OpenMLS’s legacy X-Wing suite.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -201,12 +200,12 @@ ReallyMe private-use mappings used by existing deployments.</p>
 </thead>
 <tbody>
 <tr><td><strong>X-Wing compatibility</strong></td><td>ML-KEM-768 + X25519</td><td>Ed25519</td><td style="text-align: right"><code>0x004d</code></td></tr>
-<tr><td><strong>ML-KEM-768 PQ</strong></td><td>ML-KEM-768</td><td>ML-DSA-65</td><td style="text-align: right"><code>0x0051</code></td></tr>
-<tr><td><strong>ML-KEM-1024 PQ</strong></td><td>ML-KEM-1024</td><td>ML-DSA-87</td><td style="text-align: right"><code>0x0907</code></td></tr>
-<tr><td><strong>ML-KEM-768/X25519 hybrid</strong></td><td>ML-KEM-768 + X25519</td><td>Ed25519</td><td style="text-align: right"><code>0x004e</code></td></tr>
-<tr><td><strong>ML-KEM-1024/P-384 draft hybrid</strong></td><td>ML-KEM-1024 + P-384</td><td>P-384</td><td style="text-align: right"><code>0xf052</code></td></tr>
-<tr><td><strong>ML-KEM-1024/P-384 ReallyMe compatibility</strong></td><td>ML-KEM-1024 + P-384</td><td>P-384</td><td style="text-align: right"><code>0xf043</code></td></tr>
-<tr><td><strong>ML-KEM-1024 + P-384 signature</strong></td><td>ML-KEM-1024</td><td>P-384</td><td style="text-align: right"><code>0x0042</code></td></tr>
+<tr><td><strong>ML-KEM-768 PQ</strong></td><td>ML-KEM-768</td><td>ML-DSA-65</td><td style="text-align: right"><code>0x0021</code></td></tr>
+<tr><td><strong>ML-KEM-1024 PQ</strong></td><td>ML-KEM-1024</td><td>ML-DSA-87</td><td style="text-align: right"><code>0x0022</code></td></tr>
+<tr><td><strong>ML-KEM-768/X25519 hybrid</strong></td><td>ML-KEM-768 + X25519</td><td>Ed25519</td><td style="text-align: right"><code>0x0011</code></td></tr>
+<tr><td><strong>ML-KEM-1024/P-384 hybrid</strong></td><td>ML-KEM-1024 + P-384</td><td>P-384</td><td style="text-align: right"><code>0x0014</code></td></tr>
+<tr><td><strong>ML-KEM-1024 + P-384 signature</strong></td><td>ML-KEM-1024</td><td>P-384</td><td style="text-align: right"><code>0x0017</code></td></tr>
+<tr><td><strong>SLH-DSA private use</strong> (<code>reallyme-slh-dsa</code>)</td><td>ML-KEM-768</td><td>SLH-DSA-SHA2-192s</td><td style="text-align: right"><code>0xf053</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -222,17 +221,19 @@ ReallyMe private-use mappings used by existing deployments.</p>
 <tr><td>ML-KEM-768 PQ</td><td><code>MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65</code></td></tr>
 <tr><td>ML-KEM-1024 PQ</td><td><code>MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87</code></td></tr>
 <tr><td>ML-KEM-1024 + P-384 signature</td><td><code>MLS_192_MLKEM1024_AES256GCM_SHA384_P384</code></td></tr>
-<tr><td>ML-KEM-1024/P-384 draft hybrid</td><td><code>MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT</code></td></tr>
-<tr><td>ML-KEM-1024/P-384 ReallyMe compatibility</td><td><code>MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384</code></td></tr>
+<tr><td>ML-KEM-1024/P-384 hybrid</td><td><code>MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384</code></td></tr>
 <tr><td>ML-KEM-768/X25519 hybrid</td><td><code>MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519</code></td></tr>
+<tr><td>SLH-DSA private use</td><td><code>MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S</code></td></tr>
 </tbody>
 </table>
 </div>
 </details>
-<p>These identifiers do not yet have final IANA MLS assignments. The
-ML-KEM-1024/P-384 draft suite uses upstream’s provisional <code>0xf052</code> assignment;
-the ReallyMe compatibility variant retains private-use <code>0xf043</code> so existing
-groups are not silently remapped.</p>
+<p>The draft-08 codepoints supersede this fork’s previous provisional values.
+Groups and KeyPackages using the replaced wire values must be recreated.</p>
+<p>Enable <code>openmls_reallyme_provider/reallyme-slh-dsa</code> to opt in to the hash-based
+signature suite. Every peer in an SLH-DSA group must support the same private-use
+mapping. Each SLH-DSA-SHA2-192s signature adds 16,224 bytes to an MLS message
+carrying that signature.</p>
 <p>Until final assignments are available, communicating implementations must agree
 on the ciphersuite identifiers they use. Pinning the same fork revision ensures
 the mappings remain consistent.</p>
@@ -241,7 +242,7 @@ status, and interoperability requirements.</p>
 <h2 id="provider"><a class="header" href="#provider">Provider</a></h2>
 <p><code>openmls_reallyme_provider</code> implements the OpenMLS provider traits using
 <code>reallyme-crypto</code> for HPKE, AEAD, hashing, signatures, and randomness.
-The provider accepts ReallyMe Crypto 0.5.1 and later 0.5 patch releases. The
+The provider accepts ReallyMe Crypto 0.5.5 and later 0.5 patch releases. The
 workspace lockfile records the backend version used for release verification.</p>
 <pre><code class="language-toml">[dependencies]
 openmls = { git = "https://github.com/reallyme/openmls.git", rev = "&lt;reviewed-commit&gt;", features = ["draft-ietf-mls-pq-ciphersuites"] }
@@ -3259,6 +3260,7 @@ Rust crypto implementations.</p>
 <li>MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519</li>
 <li>MLS_128_DHKEMX25519_CHACHA20POLY1305_SHA256_Ed25519</li>
 <li>MLS_128_DHKEMP256_AES128GCM_SHA256_P256</li>
+<li>MLS_256_DHKEMP384_AES256GCM_SHA384_P384</li>
 </ul>
 <p><strong>Libcrux Crypto Provider</strong>
 A crypto provider backed by the high-assurance cryptography library [libcrux].</p>
@@ -3270,27 +3272,28 @@ A crypto provider backed by the high-assurance cryptography library [libcrux].</
 </ul>
 <p><strong>Post-quantum ciphersuites</strong>
 With the <code>draft-ietf-mls-pq-ciphersuites</code> feature, both providers additionally
-support ciphersuites from <a href="https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites">draft-ietf-mls-pq-ciphersuites</a>. The draft has no
-IANA code points yet, so OpenMLS uses provisional ones that may change.</p>
+support ciphersuites from <a href="https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites">draft-ietf-mls-pq-ciphersuites</a>. The values below
+follow draft-08 and may change before final IANA assignment. The final two rows
+are legacy OpenMLS ciphersuites.</p>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Draft</th><th>Ciphersuite</th><th>Code point</th><th>Rust Crypto</th><th>Libcrux</th></tr>
+<tr><th>Ciphersuite</th><th>Code point</th><th>Rust Crypto</th><th>Libcrux</th></tr>
 </thead>
 <tbody>
-<tr><td>TBD1</td><td>MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519</td><td>0x004F</td><td>✓</td><td>✓</td></tr>
-<tr><td>TBD2</td><td>MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519</td><td>0x004E</td><td>✓</td><td>✓</td></tr>
-<tr><td>TBD3</td><td>MLS_128_MLKEM768P256_AES128GCM_SHA256_P256</td><td>0xF050</td><td>✗ (1)</td><td>✓</td></tr>
-<tr><td>TBD4</td><td>MLS_128_MLKEM768P256_AES256GCM_SHA384_P256</td><td>0xF051</td><td>✗ (1)</td><td>✓</td></tr>
-<tr><td>TBD5</td><td>MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT</td><td>0xF052</td><td>✗ (1)</td><td>✗ (2)</td></tr>
-<tr><td>TBD6</td><td>MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519</td><td>0xF042</td><td>✓</td><td>✓</td></tr>
-<tr><td>TBD7</td><td>MLS_128_MLKEM768_AES256GCM_SHA384_P256</td><td>0x0050</td><td>✓</td><td>✓</td></tr>
-<tr><td>TBD8</td><td>MLS_192_MLKEM1024_AES256GCM_SHA384_P384</td><td>0x0042</td><td>✓</td><td>✗ (2)</td></tr>
-<tr><td>TBD9</td><td>MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44</td><td>0x0052</td><td>✓</td><td>✓</td></tr>
-<tr><td>TBD10</td><td>MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65</td><td>0x0051</td><td>✓</td><td>✓</td></tr>
-<tr><td>TBD11</td><td>MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87</td><td>0x0907</td><td>✓</td><td>✓</td></tr>
-<tr><td>–</td><td>MLS_256_MLKEM1024_AES256GCM_SHA512_MLDSA87</td><td>0x0906</td><td>✓</td><td>✓</td></tr>
-<tr><td>–</td><td>MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519 (legacy)</td><td>0x004D</td><td>✗</td><td>✓</td></tr>
+<tr><td>MLS_128_MLKEM768X25519_AES128GCM_SHA256_Ed25519</td><td><code>0x0010</code></td><td>✓</td><td>✓</td></tr>
+<tr><td>MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519</td><td><code>0x0011</code></td><td>✓</td><td>✓</td></tr>
+<tr><td>MLS_128_MLKEM768P256_AES128GCM_SHA256_P256</td><td><code>0x0012</code></td><td>✗ (1)</td><td>✓</td></tr>
+<tr><td>MLS_128_MLKEM768P256_AES256GCM_SHA384_P256</td><td><code>0x0013</code></td><td>✗ (1)</td><td>✓</td></tr>
+<tr><td>MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384</td><td><code>0x0014</code></td><td>✗ (1)</td><td>✗ (2)</td></tr>
+<tr><td>MLS_128_MLKEM768_AES256GCM_SHA384_Ed25519</td><td><code>0x0015</code></td><td>✓</td><td>✓</td></tr>
+<tr><td>MLS_128_MLKEM768_AES256GCM_SHA384_P256</td><td><code>0x0016</code></td><td>✓</td><td>✓</td></tr>
+<tr><td>MLS_192_MLKEM1024_AES256GCM_SHA384_P384</td><td><code>0x0017</code></td><td>✓</td><td>✗ (2)</td></tr>
+<tr><td>MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44</td><td><code>0x0020</code></td><td>✓</td><td>✓</td></tr>
+<tr><td>MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65</td><td><code>0x0021</code></td><td>✓</td><td>✓</td></tr>
+<tr><td>MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87</td><td><code>0x0022</code></td><td>✓</td><td>✓</td></tr>
+<tr><td>MLS_256_MLKEM1024_AES256GCM_SHA512_MLDSA87</td><td><code>0x0906</code></td><td>✓</td><td>✓</td></tr>
+<tr><td>MLS_256_XWING_CHACHA20POLY1305_SHA256_Ed25519</td><td><code>0x004d</code></td><td>✗</td><td>✓</td></tr>
 </tbody>
 </table>
 </div>
@@ -3499,7 +3502,12 @@ pub enum SignatureScheme {
 <p>The HPKE implementation is part of the crypto provider as well.
 The crate, therefore, defines the necessary types too.</p>
 <p>The HPKE algorithms are defined as follows.</p>
-<pre><code class="language-rust no_run noplayground">    SigningError,
+<pre><code class="language-rust no_run noplayground">    ReceiverSetupError,
+    ExporterError,
+    UnsupportedCiphersuite,
+    TlsSerializationError,
+    TooMuchData,
+    SigningError,
     InvalidPublicKey,
 }
 
@@ -3509,44 +3517,39 @@ impl std::fmt::Display for CryptoError {
     }
 }
 
-impl std::error::Error for CryptoError {}
+impl std::error::Error for CryptoError {}</code></pre>
+<pre><code class="language-rust no_run noplayground">#[derive(Debug)]
+pub struct HpkeConfig(pub HpkeKemType, pub HpkeKdfType, pub HpkeAeadType);
 
-// === HPKE === //
-
-/// Convenience tuple struct for an HPKE configuration.
-#[derive(Debug)]</code></pre>
-<pre><code class="language-rust no_run noplayground">#[repr(u16)]
+/// KEM Types for HPKE
+#[derive(PartialEq, Eq, Copy, Clone, Debug, Serialize, Deserialize)]
+#[repr(u16)]
 pub enum HpkeKemType {
     /// DH KEM on P256
     DhKemP256 = 0x0010,
+</code></pre>
+<pre><code class="language-rust no_run noplayground">    DhKemP521 = 0x0012,
 
-    /// DH KEM on P384
-    DhKemP384 = 0x0011,
+    /// DH KEM on x25519
+    DhKem25519 = 0x0020,
 
-    /// DH KEM on P521
-    DhKemP521 = 0x0012,</code></pre>
-<pre><code class="language-rust no_run noplayground">    /// DH KEM on x448
+    /// DH KEM on x448
     DhKem448 = 0x0021,
 
     /// ML-KEM-768
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
     MlKem768 = 0x0041,
 
-    /// ML-KEM-1024
-    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MlKem1024 = 0x0042,
-
-    /// ML-KEM-768 + P-256 hybrid KEM
-    ///</code></pre>
+    /// ML-KEM-1024</code></pre>
 <p>In addition, helper structs for <code>HpkeCiphertext</code> and <code>HpkeKeyPair</code> are defined.</p>
-<pre><code class="language-rust no_run noplayground">    ///
-    /// [draft-ietf-hpke-pq]: https://datatracker.ietf.org/doc/html/draft-ietf-hpke-pq
-    /// [draft-irtf-cfrg-concrete-hybrid-kems]: https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-concrete-hybrid-kems
-    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]</code></pre>
-<pre><code class="language-rust no_run noplayground">    ///
-    /// Code point from [draft-ietf-hpke-pq], which registers it as
-    /// `MLKEM768-X25519`.
-    ///</code></pre>
+<pre><code class="language-rust no_run noplayground">
+    /// ML-KEM-1024 + P-384 hybrid KEM
+    ///
+    /// Code point from [draft-ietf-hpke-pq], which registers it as</code></pre>
+<pre><code class="language-rust no_run noplayground">    /// [draft-irtf-cfrg-concrete-hybrid-kems]: https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-concrete-hybrid-kems
+    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
+    MlKem1024P384 = 0x0051,
+</code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="message-validation"><a class="header" href="#message-validation">Message Validation</a></h1>
 <p>OpenMLS implements a variety of syntactical and semantical checks, both when parsing and processing incoming commits and when creating own commits.</p>

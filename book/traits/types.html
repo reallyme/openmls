@@ -35,7 +35,7 @@
             const path_to_root = "../";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "../searchindex-0dab46d9.js";
+            window.path_to_searchindex_js = "../searchindex-3ebd27c6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-532909b4.js"></script>
@@ -226,7 +226,12 @@ pub enum SignatureScheme {
 <p>The HPKE implementation is part of the crypto provider as well.
 The crate, therefore, defines the necessary types too.</p>
 <p>The HPKE algorithms are defined as follows.</p>
-<pre><code class="language-rust no_run noplayground">    SigningError,
+<pre><code class="language-rust no_run noplayground">    ReceiverSetupError,
+    ExporterError,
+    UnsupportedCiphersuite,
+    TlsSerializationError,
+    TooMuchData,
+    SigningError,
     InvalidPublicKey,
 }
 
@@ -236,44 +241,39 @@ impl std::fmt::Display for CryptoError {
     }
 }
 
-impl std::error::Error for CryptoError {}
+impl std::error::Error for CryptoError {}</code></pre>
+<pre><code class="language-rust no_run noplayground">#[derive(Debug)]
+pub struct HpkeConfig(pub HpkeKemType, pub HpkeKdfType, pub HpkeAeadType);
 
-// === HPKE === //
-
-/// Convenience tuple struct for an HPKE configuration.
-#[derive(Debug)]</code></pre>
-<pre><code class="language-rust no_run noplayground">#[repr(u16)]
+/// KEM Types for HPKE
+#[derive(PartialEq, Eq, Copy, Clone, Debug, Serialize, Deserialize)]
+#[repr(u16)]
 pub enum HpkeKemType {
     /// DH KEM on P256
     DhKemP256 = 0x0010,
+</code></pre>
+<pre><code class="language-rust no_run noplayground">    DhKemP521 = 0x0012,
 
-    /// DH KEM on P384
-    DhKemP384 = 0x0011,
+    /// DH KEM on x25519
+    DhKem25519 = 0x0020,
 
-    /// DH KEM on P521
-    DhKemP521 = 0x0012,</code></pre>
-<pre><code class="language-rust no_run noplayground">    /// DH KEM on x448
+    /// DH KEM on x448
     DhKem448 = 0x0021,
 
     /// ML-KEM-768
     #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
     MlKem768 = 0x0041,
 
-    /// ML-KEM-1024
-    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
-    MlKem1024 = 0x0042,
-
-    /// ML-KEM-768 + P-256 hybrid KEM
-    ///</code></pre>
+    /// ML-KEM-1024</code></pre>
 <p>In addition, helper structs for <code>HpkeCiphertext</code> and <code>HpkeKeyPair</code> are defined.</p>
-<pre><code class="language-rust no_run noplayground">    ///
-    /// [draft-ietf-hpke-pq]: https://datatracker.ietf.org/doc/html/draft-ietf-hpke-pq
-    /// [draft-irtf-cfrg-concrete-hybrid-kems]: https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-concrete-hybrid-kems
-    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]</code></pre>
-<pre><code class="language-rust no_run noplayground">    ///
-    /// Code point from [draft-ietf-hpke-pq], which registers it as
-    /// `MLKEM768-X25519`.
-    ///</code></pre>
+<pre><code class="language-rust no_run noplayground">
+    /// ML-KEM-1024 + P-384 hybrid KEM
+    ///
+    /// Code point from [draft-ietf-hpke-pq], which registers it as</code></pre>
+<pre><code class="language-rust no_run noplayground">    /// [draft-irtf-cfrg-concrete-hybrid-kems]: https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-concrete-hybrid-kems
+    #[cfg(feature = "draft-ietf-mls-pq-ciphersuites")]
+    MlKem1024P384 = 0x0051,
+</code></pre>
 
                     </main>
 

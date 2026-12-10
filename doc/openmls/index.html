@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="ReallyMe OpenMLS Fork"><title>openmls - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="openmls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (852931e6d 2026-12-01)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="../crates.js"></script><script defer src="../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc mod crate"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Crate openmls</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../openmls/index.html">openmls</a><span class="version">0.10.1</span></h2></div><div class="sidebar-elems"><ul class="block"><li><a id="all-types" href="all.html">All Items</a></li></ul><section id="rustdoc-toc"><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#reallyme-openmls-fork" title="ReallyMe OpenMLS Fork">ReallyMe OpenMLS Fork</a><ul><li><a href="#post-quantum-ciphersuites" title="Post-Quantum Ciphersuites">Post-Quantum Ciphersuites</a></li><li><a href="#provider" title="Provider">Provider</a></li><li><a href="#fork-policy" title="Fork Policy">Fork Policy</a></li><li><a href="#release" title="Release">Release</a></li><li><a href="#security" title="Security">Security</a></li><li><a href="#license" title="License">License</a></li><li><a href="#copyright-and-trademarks" title="Copyright and Trademarks">Copyright and Trademarks</a></li><li><a href="#quick-start" title="Quick Start">Quick Start</a></li><li><a href="#async-mode" title="Async mode">Async mode</a></li></ul></li></ul><h3><a href="#modules">Crate Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Crate <span>openmls</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/openmls/lib.rs.html#1-228">Source</a> </span></div><span class="item-info"><div class="stab portability">Available on <strong>32-bit or 64-bit</strong> only.</div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><div align="center">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="ReallyMe OpenMLS Fork"><title>openmls - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="openmls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (3839a756d 2026-12-08)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="../crates.js"></script><script defer src="../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc mod crate"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">Crate openmls</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../openmls/index.html">openmls</a><span class="version">0.11.0</span></h2></div><div class="sidebar-elems"><ul class="block"><li><a id="all-types" href="all.html">All Items</a></li></ul><section id="rustdoc-toc"><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#reallyme-openmls-fork" title="ReallyMe OpenMLS Fork">ReallyMe OpenMLS Fork</a><ul><li><a href="#post-quantum-ciphersuites" title="Post-Quantum Ciphersuites">Post-Quantum Ciphersuites</a></li><li><a href="#provider" title="Provider">Provider</a></li><li><a href="#fork-policy" title="Fork Policy">Fork Policy</a></li><li><a href="#release" title="Release">Release</a></li><li><a href="#security" title="Security">Security</a></li><li><a href="#license" title="License">License</a></li><li><a href="#copyright-and-trademarks" title="Copyright and Trademarks">Copyright and Trademarks</a></li><li><a href="#quick-start" title="Quick Start">Quick Start</a></li><li><a href="#async-mode" title="Async mode">Async mode</a></li></ul></li></ul><h3><a href="#modules">Crate Items</a></h3><ul class="block"><li><a href="#modules" title="Modules">Modules</a></li></ul></section><div id="rustdoc-modnav"></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1>Crate <span>openmls</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/openmls/lib.rs.html#1-228">Source</a> </span></div><span class="item-info"><div class="stab portability">Available on <strong>32-bit or 64-bit</strong> only.</div></span><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><div align="center">
 <h2 id="reallyme-openmls-fork"><a class="doc-anchor" href="#reallyme-openmls-fork">§</a>ReallyMe OpenMLS Fork</h2>
 <p><strong>Post-quantum MLS ciphersuites for OpenMLS, backed by ReallyMe Crypto.</strong></p>
 <p><a href="https://github.com/reallyme/openmls/actions/workflows/reallyme_provider.yml"><img src="https://github.com/reallyme/openmls/actions/workflows/reallyme_provider.yml/badge.svg" alt="ReallyMe provider" /></a>
@@ -14,24 +14,23 @@ Messaging Layer Security protocol defined in
 this fork to add post-quantum MLS ciphersuites backed by
 <a href="https://github.com/reallyme/crypto"><code>reallyme-crypto</code></a>, while staying close to
 upstream OpenMLS.</p>
-<p>The fork currently supports seven PQ ciphersuites. The cryptographic backend is
-pinned to an exact release, and changes to cryptographic dependencies or
-provisional ciphersuite mappings go through the fork’s release review.</p>
+<p>The ReallyMe provider supports six PQ ciphersuites with an opt-in SLH-DSA suite.
+The workspace lockfile pins the cryptographic backend used for release review.</p>
 <h3 id="post-quantum-ciphersuites"><a class="doc-anchor" href="#post-quantum-ciphersuites">§</a>Post-Quantum Ciphersuites</h3>
-<p>Enable <code>draft-ietf-mls-pq-ciphersuites</code> to make the seven PQ ciphersuites
-available.</p>
-<p>Five suites track
-<a href="https://datatracker.ietf.org/doc/draft-ietf-mls-pq-ciphersuites/">Post-Quantum and Post-Quantum/Traditional Hybrid Ciphersuites for MLS</a>.
-They use AES-256-GCM with SHA-384. The remaining two preserve the X-Wing and
-ReallyMe private-use mappings used by existing deployments.</p>
+<p>Enable <code>draft-ietf-mls-pq-ciphersuites</code> to make the ReallyMe provider’s six
+post-quantum ciphersuites available.</p>
+<p>Five suites follow
+<a href="https://datatracker.ietf.org/doc/html/draft-ietf-mls-pq-ciphersuites-08">ML-KEM and Hybrid Cipher Suites for MLS, draft-08</a>.
+They use AES-256-GCM with SHA-384. The provider also supports upstream
+OpenMLS’s legacy X-Wing suite.</p>
 <div class="table"><table><thead><tr><th>Ciphersuite</th><th>Key establishment</th><th>Signature</th><th style="text-align: right">Wire</th></tr></thead><tbody>
 <tr><td><strong>X-Wing compatibility</strong></td><td>ML-KEM-768 + X25519</td><td>Ed25519</td><td style="text-align: right"><code>0x004d</code></td></tr>
-<tr><td><strong>ML-KEM-768 PQ</strong></td><td>ML-KEM-768</td><td>ML-DSA-65</td><td style="text-align: right"><code>0x0051</code></td></tr>
-<tr><td><strong>ML-KEM-1024 PQ</strong></td><td>ML-KEM-1024</td><td>ML-DSA-87</td><td style="text-align: right"><code>0x0907</code></td></tr>
-<tr><td><strong>ML-KEM-768/X25519 hybrid</strong></td><td>ML-KEM-768 + X25519</td><td>Ed25519</td><td style="text-align: right"><code>0x004e</code></td></tr>
-<tr><td><strong>ML-KEM-1024/P-384 draft hybrid</strong></td><td>ML-KEM-1024 + P-384</td><td>P-384</td><td style="text-align: right"><code>0xf052</code></td></tr>
-<tr><td><strong>ML-KEM-1024/P-384 ReallyMe compatibility</strong></td><td>ML-KEM-1024 + P-384</td><td>P-384</td><td style="text-align: right"><code>0xf043</code></td></tr>
-<tr><td><strong>ML-KEM-1024 + P-384 signature</strong></td><td>ML-KEM-1024</td><td>P-384</td><td style="text-align: right"><code>0x0042</code></td></tr>
+<tr><td><strong>ML-KEM-768 PQ</strong></td><td>ML-KEM-768</td><td>ML-DSA-65</td><td style="text-align: right"><code>0x0021</code></td></tr>
+<tr><td><strong>ML-KEM-1024 PQ</strong></td><td>ML-KEM-1024</td><td>ML-DSA-87</td><td style="text-align: right"><code>0x0022</code></td></tr>
+<tr><td><strong>ML-KEM-768/X25519 hybrid</strong></td><td>ML-KEM-768 + X25519</td><td>Ed25519</td><td style="text-align: right"><code>0x0011</code></td></tr>
+<tr><td><strong>ML-KEM-1024/P-384 hybrid</strong></td><td>ML-KEM-1024 + P-384</td><td>P-384</td><td style="text-align: right"><code>0x0014</code></td></tr>
+<tr><td><strong>ML-KEM-1024 + P-384 signature</strong></td><td>ML-KEM-1024</td><td>P-384</td><td style="text-align: right"><code>0x0017</code></td></tr>
+<tr><td><strong>SLH-DSA private use</strong> (<code>reallyme-slh-dsa</code>)</td><td>ML-KEM-768</td><td>SLH-DSA-SHA2-192s</td><td style="text-align: right"><code>0xf053</code></td></tr>
 </tbody></table>
 </div><details>
 <summary>Rust ciphersuite variants</summary>
@@ -40,15 +39,17 @@ ReallyMe private-use mappings used by existing deployments.</p>
 <tr><td>ML-KEM-768 PQ</td><td><code>MLS_192_MLKEM768_AES256GCM_SHA384_MLDSA65</code></td></tr>
 <tr><td>ML-KEM-1024 PQ</td><td><code>MLS_256_MLKEM1024_AES256GCM_SHA384_MLDSA87</code></td></tr>
 <tr><td>ML-KEM-1024 + P-384 signature</td><td><code>MLS_192_MLKEM1024_AES256GCM_SHA384_P384</code></td></tr>
-<tr><td>ML-KEM-1024/P-384 draft hybrid</td><td><code>MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384_DRAFT</code></td></tr>
-<tr><td>ML-KEM-1024/P-384 ReallyMe compatibility</td><td><code>MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384</code></td></tr>
+<tr><td>ML-KEM-1024/P-384 hybrid</td><td><code>MLS_192_MLKEM1024P384_AES256GCM_SHA384_P384</code></td></tr>
 <tr><td>ML-KEM-768/X25519 hybrid</td><td><code>MLS_128_MLKEM768X25519_AES256GCM_SHA384_Ed25519</code></td></tr>
+<tr><td>SLH-DSA private use</td><td><code>MLS_192_MLKEM768_AES256GCM_SHA384_SLHDSASHA2192S</code></td></tr>
 </tbody></table>
 </div></details>
-<p>These identifiers do not yet have final IANA MLS assignments. The
-ML-KEM-1024/P-384 draft suite uses upstream’s provisional <code>0xf052</code> assignment;
-the ReallyMe compatibility variant retains private-use <code>0xf043</code> so existing
-groups are not silently remapped.</p>
+<p>The draft-08 codepoints supersede this fork’s previous provisional values.
+Groups and KeyPackages using the replaced wire values must be recreated.</p>
+<p>Enable <code>openmls_reallyme_provider/reallyme-slh-dsa</code> to opt in to the hash-based
+signature suite. Every peer in an SLH-DSA group must support the same private-use
+mapping. Each SLH-DSA-SHA2-192s signature adds 16,224 bytes to an MLS message
+carrying that signature.</p>
 <p>Until final assignments are available, communicating implementations must agree
 on the ciphersuite identifiers they use. Pinning the same fork revision ensures
 the mappings remain consistent.</p>
@@ -57,7 +58,7 @@ status, and interoperability requirements.</p>
 <h3 id="provider"><a class="doc-anchor" href="#provider">§</a>Provider</h3>
 <p><code>openmls_reallyme_provider</code> implements the OpenMLS provider traits using
 <code>reallyme-crypto</code> for HPKE, AEAD, hashing, signatures, and randomness.
-The provider accepts ReallyMe Crypto 0.5.1 and later 0.5 patch releases. The
+The provider accepts ReallyMe Crypto 0.5.5 and later 0.5 patch releases. The
 workspace lockfile records the backend version used for release verification.</p>
 <div class="example-wrap"><pre class="language-toml"><code>[dependencies]
 openmls = { git = &quot;https://github.com/reallyme/openmls.git&quot;, rev = &quot;&lt;reviewed-commit&gt;&quot;, features = [&quot;draft-ietf-mls-pq-ciphersuites&quot;] }
