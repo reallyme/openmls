@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `openmls/src/test_utils/test_framework/mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="openmls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (3839a756d 2026-12-08)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">openmls/test_utils/test_framework/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! This crate provides a framework to set up clients and groups using the
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `openmls/src/test_utils/test_framework/mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-1e18a8e7.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="openmls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.102.0-nightly (4d56d8a17 2026-12-09)" data-channel="nightly" data-search-js="search-085293d4.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-9b351432.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-419f3a3f.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-101b5a15.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">openmls/test_utils/test_framework/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! This crate provides a framework to set up clients and groups using the
 <a href=#2 id=2 data-nosnippet>2</a>//! OpenMLS mls_group API. To use the framework, start by creating a new
 <a href=#3 id=3 data-nosnippet>3</a>//! `TestSetup` with a number of clients. After that, `create_clients` has to be
 <a href=#4 id=4 data-nosnippet>4</a>//! called before the the `TestSetup` can be used.
@@ -157,521 +157,526 @@
 <a href=#157 id=157 data-nosnippet>157</a>            <span class="kw">let </span><span class="kw-2">mut </span>credentials = HashMap::new();
 <a href=#158 id=158 data-nosnippet>158</a>            <span class="kw">for </span>ciphersuite <span class="kw">in </span>provider.crypto().supported_ciphersuites().iter() {
 <a href=#159 id=159 data-nosnippet>159</a>                <span class="kw">let </span>credential = BasicCredential::new(identity.clone());
-<a href=#160 id=160 data-nosnippet>160</a>                <span class="kw">let </span>signature_keys =
-<a href=#161 id=161 data-nosnippet>161</a>                    SignatureKeyPair::new(ciphersuite.signature_algorithm()).unwrap();
-<a href=#162 id=162 data-nosnippet>162</a>                signature_keys.store(provider.storage()).<span class="kw">await</span>.unwrap();
-<a href=#163 id=163 data-nosnippet>163</a>                <span class="kw">let </span>signature_key = OpenMlsSignaturePublicKey::new(
-<a href=#164 id=164 data-nosnippet>164</a>                    signature_keys.public().into(),
-<a href=#165 id=165 data-nosnippet>165</a>                    signature_keys.signature_scheme(),
-<a href=#166 id=166 data-nosnippet>166</a>                )
-<a href=#167 id=167 data-nosnippet>167</a>                .unwrap();
-<a href=#168 id=168 data-nosnippet>168</a>
-<a href=#169 id=169 data-nosnippet>169</a>                credentials.insert(
-<a href=#170 id=170 data-nosnippet>170</a>                    <span class="kw-2">*</span>ciphersuite,
-<a href=#171 id=171 data-nosnippet>171</a>                    CredentialWithKey {
-<a href=#172 id=172 data-nosnippet>172</a>                        credential: credential.into(),
-<a href=#173 id=173 data-nosnippet>173</a>                        signature_key: signature_key.into(),
-<a href=#174 id=174 data-nosnippet>174</a>                    },
-<a href=#175 id=175 data-nosnippet>175</a>                );
-<a href=#176 id=176 data-nosnippet>176</a>            }
-<a href=#177 id=177 data-nosnippet>177</a>            <span class="kw">let </span>client = Client {
-<a href=#178 id=178 data-nosnippet>178</a>                identity: identity.clone(),
-<a href=#179 id=179 data-nosnippet>179</a>                credentials,
-<a href=#180 id=180 data-nosnippet>180</a>                provider,
-<a href=#181 id=181 data-nosnippet>181</a>                groups: RwLock::new(HashMap::new()),
-<a href=#182 id=182 data-nosnippet>182</a>            };
-<a href=#183 id=183 data-nosnippet>183</a>            clients.insert(identity, RwLock::new(client));
-<a href=#184 id=184 data-nosnippet>184</a>        }
-<a href=#185 id=185 data-nosnippet>185</a>        <span class="kw">let </span>groups = RwLock::new(HashMap::new());
-<a href=#186 id=186 data-nosnippet>186</a>        <span class="kw">let </span>waiting_for_welcome = RwLock::new(HashMap::new());
-<a href=#187 id=187 data-nosnippet>187</a>        MlsGroupTestSetup {
-<a href=#188 id=188 data-nosnippet>188</a>            clients: RwLock::new(clients),
-<a href=#189 id=189 data-nosnippet>189</a>            groups,
-<a href=#190 id=190 data-nosnippet>190</a>            waiting_for_welcome,
-<a href=#191 id=191 data-nosnippet>191</a>            default_mgp,
-<a href=#192 id=192 data-nosnippet>192</a>            use_codec,
-<a href=#193 id=193 data-nosnippet>193</a>        }
-<a href=#194 id=194 data-nosnippet>194</a>    }
-<a href=#195 id=195 data-nosnippet>195</a>
-<a href=#196 id=196 data-nosnippet>196</a>    <span class="doccomment">/// Create a fresh `KeyPackage` for client `client` for use when adding it
-<a href=#197 id=197 data-nosnippet>197</a>    /// to a group. The `KeyPackageBundle` will be fetched automatically when
-<a href=#198 id=198 data-nosnippet>198</a>    /// delivering the `Welcome` via `deliver_welcome`. This function throws an
-<a href=#199 id=199 data-nosnippet>199</a>    /// error if the client does not support the given ciphersuite.
-<a href=#200 id=200 data-nosnippet>200</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#201 id=201 data-nosnippet>201</a>    </span><span class="kw">pub async fn </span>get_fresh_key_package(
-<a href=#202 id=202 data-nosnippet>202</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#203 id=203 data-nosnippet>203</a>        client: <span class="kw-2">&amp;</span>Client&lt;Provider&gt;,
-<a href=#204 id=204 data-nosnippet>204</a>        ciphersuite: Ciphersuite,
-<a href=#205 id=205 data-nosnippet>205</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;KeyPackage, SetupError&lt;Provider::StorageError&gt;&gt; {
-<a href=#206 id=206 data-nosnippet>206</a>        <span class="kw">let </span>key_package = client.get_fresh_key_package(ciphersuite).<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#207 id=207 data-nosnippet>207</a>        <span class="self">self</span>.waiting_for_welcome
-<a href=#208 id=208 data-nosnippet>208</a>            .write()
-<a href=#209 id=209 data-nosnippet>209</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#210 id=210 data-nosnippet>210</a>            .insert(
-<a href=#211 id=211 data-nosnippet>211</a>                key_package
-<a href=#212 id=212 data-nosnippet>212</a>                    .hash_ref(client.provider.crypto())<span class="question-mark">?
-<a href=#213 id=213 data-nosnippet>213</a>                    </span>.as_slice()
-<a href=#214 id=214 data-nosnippet>214</a>                    .to_vec(),
-<a href=#215 id=215 data-nosnippet>215</a>                client.identity.clone(),
-<a href=#216 id=216 data-nosnippet>216</a>            );
-<a href=#217 id=217 data-nosnippet>217</a>        <span class="prelude-val">Ok</span>(key_package)
-<a href=#218 id=218 data-nosnippet>218</a>    }
-<a href=#219 id=219 data-nosnippet>219</a>
-<a href=#220 id=220 data-nosnippet>220</a>    <span class="doccomment">/// Convert an index in the tree into the corresponding identity.
-<a href=#221 id=221 data-nosnippet>221</a>    </span><span class="kw">pub fn </span>identity_by_index(<span class="kw-2">&amp;</span><span class="self">self</span>, index: usize, group: <span class="kw-2">&amp;</span>Group) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;u8&gt;&gt; {
-<a href=#222 id=222 data-nosnippet>222</a>        <span class="kw">let </span>(<span class="kw">_</span>, id) = group
-<a href=#223 id=223 data-nosnippet>223</a>            .members
-<a href=#224 id=224 data-nosnippet>224</a>            .iter()
-<a href=#225 id=225 data-nosnippet>225</a>            .find(|(leaf_index, <span class="kw">_</span>)| index == <span class="kw-2">*</span>leaf_index)
-<a href=#226 id=226 data-nosnippet>226</a>            .expect(<span class="string">"Couldn't find member at leaf index"</span>);
-<a href=#227 id=227 data-nosnippet>227</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#228 id=228 data-nosnippet>228</a>        <span class="kw">let </span>client = clients
-<a href=#229 id=229 data-nosnippet>229</a>            .get(id)
-<a href=#230 id=230 data-nosnippet>230</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#231 id=231 data-nosnippet>231</a>            .read()
-<a href=#232 id=232 data-nosnippet>232</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#233 id=233 data-nosnippet>233</a>        client.identity(<span class="kw-2">&amp;</span>group.group_id)
-<a href=#234 id=234 data-nosnippet>234</a>    }
-<a href=#235 id=235 data-nosnippet>235</a>
-<a href=#236 id=236 data-nosnippet>236</a>    <span class="doccomment">/// Convert an identity in the tree into the corresponding key package reference.
-<a href=#237 id=237 data-nosnippet>237</a>    </span><span class="kw">pub fn </span>identity_by_id(<span class="kw-2">&amp;</span><span class="self">self</span>, id: <span class="kw-2">&amp;</span>[u8], group: <span class="kw-2">&amp;</span>Group) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;u8&gt;&gt; {
-<a href=#238 id=238 data-nosnippet>238</a>        <span class="kw">let </span>(<span class="kw">_</span>, id) = group
-<a href=#239 id=239 data-nosnippet>239</a>            .members
-<a href=#240 id=240 data-nosnippet>240</a>            .iter()
-<a href=#241 id=241 data-nosnippet>241</a>            .find(|(<span class="kw">_</span>, leaf_id)| id == leaf_id)
-<a href=#242 id=242 data-nosnippet>242</a>            .expect(<span class="string">"Couldn't find member at leaf index"</span>);
-<a href=#243 id=243 data-nosnippet>243</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#244 id=244 data-nosnippet>244</a>        <span class="kw">let </span>client = clients
-<a href=#245 id=245 data-nosnippet>245</a>            .get(id)
-<a href=#246 id=246 data-nosnippet>246</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#247 id=247 data-nosnippet>247</a>            .read()
-<a href=#248 id=248 data-nosnippet>248</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#249 id=249 data-nosnippet>249</a>        client.identity(<span class="kw-2">&amp;</span>group.group_id)
-<a href=#250 id=250 data-nosnippet>250</a>    }
-<a href=#251 id=251 data-nosnippet>251</a>
-<a href=#252 id=252 data-nosnippet>252</a>    <span class="doccomment">/// Deliver a Welcome message to the intended recipients. It uses the given
-<a href=#253 id=253 data-nosnippet>253</a>    /// group `group` to obtain the current public tree of the group. Note, that
-<a href=#254 id=254 data-nosnippet>254</a>    /// this tree only exists if `distribute_to_members` was previously used to
-<a href=#255 id=255 data-nosnippet>255</a>    /// distribute the commit adding the members to the group. This function
-<a href=#256 id=256 data-nosnippet>256</a>    /// will throw an error if no key package was previously created for the
-<a href=#257 id=257 data-nosnippet>257</a>    /// client by `get_fresh_key_package`.
-<a href=#258 id=258 data-nosnippet>258</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#259 id=259 data-nosnippet>259</a>    </span><span class="kw">pub async fn </span>deliver_welcome(
-<a href=#260 id=260 data-nosnippet>260</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#261 id=261 data-nosnippet>261</a>        welcome: Welcome,
-<a href=#262 id=262 data-nosnippet>262</a>        group: <span class="kw-2">&amp;</span>Group,
-<a href=#263 id=263 data-nosnippet>263</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), SetupError&lt;Provider::StorageError&gt;&gt; {
-<a href=#264 id=264 data-nosnippet>264</a>        <span class="comment">// Serialize and de-serialize the Welcome if the bit was set.
-<a href=#265 id=265 data-nosnippet>265</a>        </span><span class="kw">let </span>welcome = <span class="kw">match </span><span class="self">self</span>.use_codec {
-<a href=#266 id=266 data-nosnippet>266</a>            CodecUse::SerializedMessages =&gt; {
-<a href=#267 id=267 data-nosnippet>267</a>                <span class="kw">let </span>serialized_welcome = welcome
-<a href=#268 id=268 data-nosnippet>268</a>                    .tls_serialize_detached()
-<a href=#269 id=269 data-nosnippet>269</a>                    .map_err(ClientError::TlsCodecError)<span class="question-mark">?</span>;
-<a href=#270 id=270 data-nosnippet>270</a>                Welcome::tls_deserialize(<span class="kw-2">&amp;mut </span>serialized_welcome.as_slice())
-<a href=#271 id=271 data-nosnippet>271</a>                    .map_err(ClientError::TlsCodecError)<span class="question-mark">?
-<a href=#272 id=272 data-nosnippet>272</a>            </span>}
-<a href=#273 id=273 data-nosnippet>273</a>            CodecUse::StructMessages =&gt; welcome,
-<a href=#274 id=274 data-nosnippet>274</a>        };
-<a href=#275 id=275 data-nosnippet>275</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#276 id=276 data-nosnippet>276</a>        <span class="kw">for </span>egs <span class="kw">in </span>welcome.secrets() {
-<a href=#277 id=277 data-nosnippet>277</a>            <span class="kw">let </span>client_id = <span class="self">self
-<a href=#278 id=278 data-nosnippet>278</a>                </span>.waiting_for_welcome
-<a href=#279 id=279 data-nosnippet>279</a>                .write()
-<a href=#280 id=280 data-nosnippet>280</a>                .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#281 id=281 data-nosnippet>281</a>                .remove(egs.new_member().as_slice())
-<a href=#282 id=282 data-nosnippet>282</a>                .ok_or(SetupError::NoFreshKeyPackage)<span class="question-mark">?</span>;
-<a href=#283 id=283 data-nosnippet>283</a>            <span class="kw">let </span>client = clients
-<a href=#284 id=284 data-nosnippet>284</a>                .get(<span class="kw-2">&amp;</span>client_id)
-<a href=#285 id=285 data-nosnippet>285</a>                .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#286 id=286 data-nosnippet>286</a>                .read()
-<a href=#287 id=287 data-nosnippet>287</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#288 id=288 data-nosnippet>288</a>            client
-<a href=#289 id=289 data-nosnippet>289</a>                .join_group(
-<a href=#290 id=290 data-nosnippet>290</a>                    group.group_config.clone(),
-<a href=#291 id=291 data-nosnippet>291</a>                    welcome.clone(),
-<a href=#292 id=292 data-nosnippet>292</a>                    <span class="prelude-val">Some</span>(group.public_tree.clone().into()),
-<a href=#293 id=293 data-nosnippet>293</a>                )
-<a href=#294 id=294 data-nosnippet>294</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#295 id=295 data-nosnippet>295</a>        }
-<a href=#296 id=296 data-nosnippet>296</a>        <span class="prelude-val">Ok</span>(())
-<a href=#297 id=297 data-nosnippet>297</a>    }
-<a href=#298 id=298 data-nosnippet>298</a>
-<a href=#299 id=299 data-nosnippet>299</a>    <span class="doccomment">/// Distribute a set of messages sent by the sender with identity
-<a href=#300 id=300 data-nosnippet>300</a>    /// `sender_id` to their intended recipients in group `Group`. This function
-<a href=#301 id=301 data-nosnippet>301</a>    /// also verifies that all members of that group agree on the public tree.
-<a href=#302 id=302 data-nosnippet>302</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#303 id=303 data-nosnippet>303</a>    </span><span class="kw">pub async fn </span>distribute_to_members&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
-<a href=#304 id=304 data-nosnippet>304</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#305 id=305 data-nosnippet>305</a>        <span class="comment">// We need the sender to know a group member that we know can not have
-<a href=#306 id=306 data-nosnippet>306</a>        // been removed from the group.
-<a href=#307 id=307 data-nosnippet>307</a>        </span>sender_id: <span class="kw-2">&amp;</span>[u8],
-<a href=#308 id=308 data-nosnippet>308</a>        group: <span class="kw-2">&amp;mut </span>Group,
-<a href=#309 id=309 data-nosnippet>309</a>        message: <span class="kw-2">&amp;</span>MlsMessageIn,
-<a href=#310 id=310 data-nosnippet>310</a>        authentication_service: <span class="kw-2">&amp;</span>AS,
-<a href=#311 id=311 data-nosnippet>311</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), ClientError&lt;Provider::StorageError&gt;&gt; {
-<a href=#312 id=312 data-nosnippet>312</a>        <span class="comment">// Test serialization if mandated by config
-<a href=#313 id=313 data-nosnippet>313</a>        </span><span class="kw">let </span>message: ProtocolMessage = <span class="kw">match </span><span class="self">self</span>.use_codec {
-<a href=#314 id=314 data-nosnippet>314</a>            CodecUse::SerializedMessages =&gt; {
-<a href=#315 id=315 data-nosnippet>315</a>                <span class="kw">let </span>mls_message_out: MlsMessageOut = message.clone().into();
-<a href=#316 id=316 data-nosnippet>316</a>                <span class="kw">let </span>serialized_message = mls_message_out
-<a href=#317 id=317 data-nosnippet>317</a>                    .tls_serialize_detached()
-<a href=#318 id=318 data-nosnippet>318</a>                    .map_err(ClientError::TlsCodecError)<span class="question-mark">?</span>;
-<a href=#319 id=319 data-nosnippet>319</a>
-<a href=#320 id=320 data-nosnippet>320</a>                MlsMessageIn::tls_deserialize(<span class="kw-2">&amp;mut </span>serialized_message.as_slice())
-<a href=#321 id=321 data-nosnippet>321</a>                    .map_err(ClientError::TlsCodecError)<span class="question-mark">?
-<a href=#322 id=322 data-nosnippet>322</a>            </span>}
-<a href=#323 id=323 data-nosnippet>323</a>            CodecUse::StructMessages =&gt; message.clone(),
-<a href=#324 id=324 data-nosnippet>324</a>        }
-<a href=#325 id=325 data-nosnippet>325</a>        .into_protocol_message()
-<a href=#326 id=326 data-nosnippet>326</a>        .expect(<span class="string">"Unexptected message type."</span>);
-<a href=#327 id=327 data-nosnippet>327</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#328 id=328 data-nosnippet>328</a>        <span class="comment">// Distribute message to all members, except to the sender in the case of application messages
-<a href=#329 id=329 data-nosnippet>329</a>        </span><span class="kw">for </span>(_index, member_id) <span class="kw">in </span><span class="kw-2">&amp;</span>group.members {
-<a href=#330 id=330 data-nosnippet>330</a>            <span class="kw">if </span>message.content_type() == ContentType::Application &amp;&amp; member_id == sender_id {
-<a href=#331 id=331 data-nosnippet>331</a>                <span class="kw">continue</span>;
-<a href=#332 id=332 data-nosnippet>332</a>            }
-<a href=#333 id=333 data-nosnippet>333</a>            <span class="kw">let </span>member = clients
-<a href=#334 id=334 data-nosnippet>334</a>                .get(member_id)
-<a href=#335 id=335 data-nosnippet>335</a>                .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#336 id=336 data-nosnippet>336</a>                .read()
-<a href=#337 id=337 data-nosnippet>337</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#338 id=338 data-nosnippet>338</a>            member
-<a href=#339 id=339 data-nosnippet>339</a>                .receive_messages_for_group(<span class="kw-2">&amp;</span>message, sender_id, <span class="kw-2">&amp;</span>authentication_service)
-<a href=#340 id=340 data-nosnippet>340</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#341 id=341 data-nosnippet>341</a>        }
-<a href=#342 id=342 data-nosnippet>342</a>        <span class="comment">// Get the current tree and figure out who's still in the group.
-<a href=#343 id=343 data-nosnippet>343</a>        </span><span class="kw">let </span>sender = clients
-<a href=#344 id=344 data-nosnippet>344</a>            .get(sender_id)
-<a href=#345 id=345 data-nosnippet>345</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#346 id=346 data-nosnippet>346</a>            .read()
-<a href=#347 id=347 data-nosnippet>347</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#348 id=348 data-nosnippet>348</a>        <span class="kw">let </span>sender_groups = sender.groups.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#349 id=349 data-nosnippet>349</a>        <span class="kw">let </span>sender_group = sender_groups
-<a href=#350 id=350 data-nosnippet>350</a>            .get(<span class="kw-2">&amp;</span>group.group_id)
+<a href=#160 id=160 data-nosnippet>160</a>                <span class="comment">// The provider owns the key encoding for every scheme it advertises.
+<a href=#161 id=161 data-nosnippet>161</a>                </span><span class="kw">let </span>signature_keys = SignatureKeyPair::generate(
+<a href=#162 id=162 data-nosnippet>162</a>                    provider.crypto(),
+<a href=#163 id=163 data-nosnippet>163</a>                    ciphersuite.signature_algorithm(),
+<a href=#164 id=164 data-nosnippet>164</a>                )
+<a href=#165 id=165 data-nosnippet>165</a>                .unwrap();
+<a href=#166 id=166 data-nosnippet>166</a>                signature_keys.store(provider.storage()).<span class="kw">await</span>.unwrap();
+<a href=#167 id=167 data-nosnippet>167</a>                <span class="kw">let </span>signature_key = OpenMlsSignaturePublicKey::new(
+<a href=#168 id=168 data-nosnippet>168</a>                    signature_keys.public().into(),
+<a href=#169 id=169 data-nosnippet>169</a>                    signature_keys.signature_scheme(),
+<a href=#170 id=170 data-nosnippet>170</a>                )
+<a href=#171 id=171 data-nosnippet>171</a>                .unwrap();
+<a href=#172 id=172 data-nosnippet>172</a>
+<a href=#173 id=173 data-nosnippet>173</a>                credentials.insert(
+<a href=#174 id=174 data-nosnippet>174</a>                    <span class="kw-2">*</span>ciphersuite,
+<a href=#175 id=175 data-nosnippet>175</a>                    CredentialWithKey {
+<a href=#176 id=176 data-nosnippet>176</a>                        credential: credential.into(),
+<a href=#177 id=177 data-nosnippet>177</a>                        signature_key: signature_key.into(),
+<a href=#178 id=178 data-nosnippet>178</a>                    },
+<a href=#179 id=179 data-nosnippet>179</a>                );
+<a href=#180 id=180 data-nosnippet>180</a>            }
+<a href=#181 id=181 data-nosnippet>181</a>            <span class="kw">let </span>client = Client {
+<a href=#182 id=182 data-nosnippet>182</a>                identity: identity.clone(),
+<a href=#183 id=183 data-nosnippet>183</a>                credentials,
+<a href=#184 id=184 data-nosnippet>184</a>                provider,
+<a href=#185 id=185 data-nosnippet>185</a>                groups: RwLock::new(HashMap::new()),
+<a href=#186 id=186 data-nosnippet>186</a>            };
+<a href=#187 id=187 data-nosnippet>187</a>            clients.insert(identity, RwLock::new(client));
+<a href=#188 id=188 data-nosnippet>188</a>        }
+<a href=#189 id=189 data-nosnippet>189</a>        <span class="kw">let </span>groups = RwLock::new(HashMap::new());
+<a href=#190 id=190 data-nosnippet>190</a>        <span class="kw">let </span>waiting_for_welcome = RwLock::new(HashMap::new());
+<a href=#191 id=191 data-nosnippet>191</a>        MlsGroupTestSetup {
+<a href=#192 id=192 data-nosnippet>192</a>            clients: RwLock::new(clients),
+<a href=#193 id=193 data-nosnippet>193</a>            groups,
+<a href=#194 id=194 data-nosnippet>194</a>            waiting_for_welcome,
+<a href=#195 id=195 data-nosnippet>195</a>            default_mgp,
+<a href=#196 id=196 data-nosnippet>196</a>            use_codec,
+<a href=#197 id=197 data-nosnippet>197</a>        }
+<a href=#198 id=198 data-nosnippet>198</a>    }
+<a href=#199 id=199 data-nosnippet>199</a>
+<a href=#200 id=200 data-nosnippet>200</a>    <span class="doccomment">/// Create a fresh `KeyPackage` for client `client` for use when adding it
+<a href=#201 id=201 data-nosnippet>201</a>    /// to a group. The `KeyPackageBundle` will be fetched automatically when
+<a href=#202 id=202 data-nosnippet>202</a>    /// delivering the `Welcome` via `deliver_welcome`. This function throws an
+<a href=#203 id=203 data-nosnippet>203</a>    /// error if the client does not support the given ciphersuite.
+<a href=#204 id=204 data-nosnippet>204</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#205 id=205 data-nosnippet>205</a>    </span><span class="kw">pub async fn </span>get_fresh_key_package(
+<a href=#206 id=206 data-nosnippet>206</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#207 id=207 data-nosnippet>207</a>        client: <span class="kw-2">&amp;</span>Client&lt;Provider&gt;,
+<a href=#208 id=208 data-nosnippet>208</a>        ciphersuite: Ciphersuite,
+<a href=#209 id=209 data-nosnippet>209</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;KeyPackage, SetupError&lt;Provider::StorageError&gt;&gt; {
+<a href=#210 id=210 data-nosnippet>210</a>        <span class="kw">let </span>key_package = client.get_fresh_key_package(ciphersuite).<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#211 id=211 data-nosnippet>211</a>        <span class="self">self</span>.waiting_for_welcome
+<a href=#212 id=212 data-nosnippet>212</a>            .write()
+<a href=#213 id=213 data-nosnippet>213</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#214 id=214 data-nosnippet>214</a>            .insert(
+<a href=#215 id=215 data-nosnippet>215</a>                key_package
+<a href=#216 id=216 data-nosnippet>216</a>                    .hash_ref(client.provider.crypto())<span class="question-mark">?
+<a href=#217 id=217 data-nosnippet>217</a>                    </span>.as_slice()
+<a href=#218 id=218 data-nosnippet>218</a>                    .to_vec(),
+<a href=#219 id=219 data-nosnippet>219</a>                client.identity.clone(),
+<a href=#220 id=220 data-nosnippet>220</a>            );
+<a href=#221 id=221 data-nosnippet>221</a>        <span class="prelude-val">Ok</span>(key_package)
+<a href=#222 id=222 data-nosnippet>222</a>    }
+<a href=#223 id=223 data-nosnippet>223</a>
+<a href=#224 id=224 data-nosnippet>224</a>    <span class="doccomment">/// Convert an index in the tree into the corresponding identity.
+<a href=#225 id=225 data-nosnippet>225</a>    </span><span class="kw">pub fn </span>identity_by_index(<span class="kw-2">&amp;</span><span class="self">self</span>, index: usize, group: <span class="kw-2">&amp;</span>Group) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;u8&gt;&gt; {
+<a href=#226 id=226 data-nosnippet>226</a>        <span class="kw">let </span>(<span class="kw">_</span>, id) = group
+<a href=#227 id=227 data-nosnippet>227</a>            .members
+<a href=#228 id=228 data-nosnippet>228</a>            .iter()
+<a href=#229 id=229 data-nosnippet>229</a>            .find(|(leaf_index, <span class="kw">_</span>)| index == <span class="kw-2">*</span>leaf_index)
+<a href=#230 id=230 data-nosnippet>230</a>            .expect(<span class="string">"Couldn't find member at leaf index"</span>);
+<a href=#231 id=231 data-nosnippet>231</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#232 id=232 data-nosnippet>232</a>        <span class="kw">let </span>client = clients
+<a href=#233 id=233 data-nosnippet>233</a>            .get(id)
+<a href=#234 id=234 data-nosnippet>234</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#235 id=235 data-nosnippet>235</a>            .read()
+<a href=#236 id=236 data-nosnippet>236</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#237 id=237 data-nosnippet>237</a>        client.identity(<span class="kw-2">&amp;</span>group.group_id)
+<a href=#238 id=238 data-nosnippet>238</a>    }
+<a href=#239 id=239 data-nosnippet>239</a>
+<a href=#240 id=240 data-nosnippet>240</a>    <span class="doccomment">/// Convert an identity in the tree into the corresponding key package reference.
+<a href=#241 id=241 data-nosnippet>241</a>    </span><span class="kw">pub fn </span>identity_by_id(<span class="kw-2">&amp;</span><span class="self">self</span>, id: <span class="kw-2">&amp;</span>[u8], group: <span class="kw-2">&amp;</span>Group) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;u8&gt;&gt; {
+<a href=#242 id=242 data-nosnippet>242</a>        <span class="kw">let </span>(<span class="kw">_</span>, id) = group
+<a href=#243 id=243 data-nosnippet>243</a>            .members
+<a href=#244 id=244 data-nosnippet>244</a>            .iter()
+<a href=#245 id=245 data-nosnippet>245</a>            .find(|(<span class="kw">_</span>, leaf_id)| id == leaf_id)
+<a href=#246 id=246 data-nosnippet>246</a>            .expect(<span class="string">"Couldn't find member at leaf index"</span>);
+<a href=#247 id=247 data-nosnippet>247</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#248 id=248 data-nosnippet>248</a>        <span class="kw">let </span>client = clients
+<a href=#249 id=249 data-nosnippet>249</a>            .get(id)
+<a href=#250 id=250 data-nosnippet>250</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#251 id=251 data-nosnippet>251</a>            .read()
+<a href=#252 id=252 data-nosnippet>252</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#253 id=253 data-nosnippet>253</a>        client.identity(<span class="kw-2">&amp;</span>group.group_id)
+<a href=#254 id=254 data-nosnippet>254</a>    }
+<a href=#255 id=255 data-nosnippet>255</a>
+<a href=#256 id=256 data-nosnippet>256</a>    <span class="doccomment">/// Deliver a Welcome message to the intended recipients. It uses the given
+<a href=#257 id=257 data-nosnippet>257</a>    /// group `group` to obtain the current public tree of the group. Note, that
+<a href=#258 id=258 data-nosnippet>258</a>    /// this tree only exists if `distribute_to_members` was previously used to
+<a href=#259 id=259 data-nosnippet>259</a>    /// distribute the commit adding the members to the group. This function
+<a href=#260 id=260 data-nosnippet>260</a>    /// will throw an error if no key package was previously created for the
+<a href=#261 id=261 data-nosnippet>261</a>    /// client by `get_fresh_key_package`.
+<a href=#262 id=262 data-nosnippet>262</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#263 id=263 data-nosnippet>263</a>    </span><span class="kw">pub async fn </span>deliver_welcome(
+<a href=#264 id=264 data-nosnippet>264</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#265 id=265 data-nosnippet>265</a>        welcome: Welcome,
+<a href=#266 id=266 data-nosnippet>266</a>        group: <span class="kw-2">&amp;</span>Group,
+<a href=#267 id=267 data-nosnippet>267</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), SetupError&lt;Provider::StorageError&gt;&gt; {
+<a href=#268 id=268 data-nosnippet>268</a>        <span class="comment">// Serialize and de-serialize the Welcome if the bit was set.
+<a href=#269 id=269 data-nosnippet>269</a>        </span><span class="kw">let </span>welcome = <span class="kw">match </span><span class="self">self</span>.use_codec {
+<a href=#270 id=270 data-nosnippet>270</a>            CodecUse::SerializedMessages =&gt; {
+<a href=#271 id=271 data-nosnippet>271</a>                <span class="kw">let </span>serialized_welcome = welcome
+<a href=#272 id=272 data-nosnippet>272</a>                    .tls_serialize_detached()
+<a href=#273 id=273 data-nosnippet>273</a>                    .map_err(ClientError::TlsCodecError)<span class="question-mark">?</span>;
+<a href=#274 id=274 data-nosnippet>274</a>                Welcome::tls_deserialize(<span class="kw-2">&amp;mut </span>serialized_welcome.as_slice())
+<a href=#275 id=275 data-nosnippet>275</a>                    .map_err(ClientError::TlsCodecError)<span class="question-mark">?
+<a href=#276 id=276 data-nosnippet>276</a>            </span>}
+<a href=#277 id=277 data-nosnippet>277</a>            CodecUse::StructMessages =&gt; welcome,
+<a href=#278 id=278 data-nosnippet>278</a>        };
+<a href=#279 id=279 data-nosnippet>279</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#280 id=280 data-nosnippet>280</a>        <span class="kw">for </span>egs <span class="kw">in </span>welcome.secrets() {
+<a href=#281 id=281 data-nosnippet>281</a>            <span class="kw">let </span>client_id = <span class="self">self
+<a href=#282 id=282 data-nosnippet>282</a>                </span>.waiting_for_welcome
+<a href=#283 id=283 data-nosnippet>283</a>                .write()
+<a href=#284 id=284 data-nosnippet>284</a>                .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#285 id=285 data-nosnippet>285</a>                .remove(egs.new_member().as_slice())
+<a href=#286 id=286 data-nosnippet>286</a>                .ok_or(SetupError::NoFreshKeyPackage)<span class="question-mark">?</span>;
+<a href=#287 id=287 data-nosnippet>287</a>            <span class="kw">let </span>client = clients
+<a href=#288 id=288 data-nosnippet>288</a>                .get(<span class="kw-2">&amp;</span>client_id)
+<a href=#289 id=289 data-nosnippet>289</a>                .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#290 id=290 data-nosnippet>290</a>                .read()
+<a href=#291 id=291 data-nosnippet>291</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#292 id=292 data-nosnippet>292</a>            client
+<a href=#293 id=293 data-nosnippet>293</a>                .join_group(
+<a href=#294 id=294 data-nosnippet>294</a>                    group.group_config.clone(),
+<a href=#295 id=295 data-nosnippet>295</a>                    welcome.clone(),
+<a href=#296 id=296 data-nosnippet>296</a>                    <span class="prelude-val">Some</span>(group.public_tree.clone().into()),
+<a href=#297 id=297 data-nosnippet>297</a>                )
+<a href=#298 id=298 data-nosnippet>298</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#299 id=299 data-nosnippet>299</a>        }
+<a href=#300 id=300 data-nosnippet>300</a>        <span class="prelude-val">Ok</span>(())
+<a href=#301 id=301 data-nosnippet>301</a>    }
+<a href=#302 id=302 data-nosnippet>302</a>
+<a href=#303 id=303 data-nosnippet>303</a>    <span class="doccomment">/// Distribute a set of messages sent by the sender with identity
+<a href=#304 id=304 data-nosnippet>304</a>    /// `sender_id` to their intended recipients in group `Group`. This function
+<a href=#305 id=305 data-nosnippet>305</a>    /// also verifies that all members of that group agree on the public tree.
+<a href=#306 id=306 data-nosnippet>306</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#307 id=307 data-nosnippet>307</a>    </span><span class="kw">pub async fn </span>distribute_to_members&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
+<a href=#308 id=308 data-nosnippet>308</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#309 id=309 data-nosnippet>309</a>        <span class="comment">// We need the sender to know a group member that we know can not have
+<a href=#310 id=310 data-nosnippet>310</a>        // been removed from the group.
+<a href=#311 id=311 data-nosnippet>311</a>        </span>sender_id: <span class="kw-2">&amp;</span>[u8],
+<a href=#312 id=312 data-nosnippet>312</a>        group: <span class="kw-2">&amp;mut </span>Group,
+<a href=#313 id=313 data-nosnippet>313</a>        message: <span class="kw-2">&amp;</span>MlsMessageIn,
+<a href=#314 id=314 data-nosnippet>314</a>        authentication_service: <span class="kw-2">&amp;</span>AS,
+<a href=#315 id=315 data-nosnippet>315</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), ClientError&lt;Provider::StorageError&gt;&gt; {
+<a href=#316 id=316 data-nosnippet>316</a>        <span class="comment">// Test serialization if mandated by config
+<a href=#317 id=317 data-nosnippet>317</a>        </span><span class="kw">let </span>message: ProtocolMessage = <span class="kw">match </span><span class="self">self</span>.use_codec {
+<a href=#318 id=318 data-nosnippet>318</a>            CodecUse::SerializedMessages =&gt; {
+<a href=#319 id=319 data-nosnippet>319</a>                <span class="kw">let </span>mls_message_out: MlsMessageOut = message.clone().into();
+<a href=#320 id=320 data-nosnippet>320</a>                <span class="kw">let </span>serialized_message = mls_message_out
+<a href=#321 id=321 data-nosnippet>321</a>                    .tls_serialize_detached()
+<a href=#322 id=322 data-nosnippet>322</a>                    .map_err(ClientError::TlsCodecError)<span class="question-mark">?</span>;
+<a href=#323 id=323 data-nosnippet>323</a>
+<a href=#324 id=324 data-nosnippet>324</a>                MlsMessageIn::tls_deserialize(<span class="kw-2">&amp;mut </span>serialized_message.as_slice())
+<a href=#325 id=325 data-nosnippet>325</a>                    .map_err(ClientError::TlsCodecError)<span class="question-mark">?
+<a href=#326 id=326 data-nosnippet>326</a>            </span>}
+<a href=#327 id=327 data-nosnippet>327</a>            CodecUse::StructMessages =&gt; message.clone(),
+<a href=#328 id=328 data-nosnippet>328</a>        }
+<a href=#329 id=329 data-nosnippet>329</a>        .into_protocol_message()
+<a href=#330 id=330 data-nosnippet>330</a>        .expect(<span class="string">"Unexptected message type."</span>);
+<a href=#331 id=331 data-nosnippet>331</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#332 id=332 data-nosnippet>332</a>        <span class="comment">// Distribute message to all members, except to the sender in the case of application messages
+<a href=#333 id=333 data-nosnippet>333</a>        </span><span class="kw">for </span>(_index, member_id) <span class="kw">in </span><span class="kw-2">&amp;</span>group.members {
+<a href=#334 id=334 data-nosnippet>334</a>            <span class="kw">if </span>message.content_type() == ContentType::Application &amp;&amp; member_id == sender_id {
+<a href=#335 id=335 data-nosnippet>335</a>                <span class="kw">continue</span>;
+<a href=#336 id=336 data-nosnippet>336</a>            }
+<a href=#337 id=337 data-nosnippet>337</a>            <span class="kw">let </span>member = clients
+<a href=#338 id=338 data-nosnippet>338</a>                .get(member_id)
+<a href=#339 id=339 data-nosnippet>339</a>                .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#340 id=340 data-nosnippet>340</a>                .read()
+<a href=#341 id=341 data-nosnippet>341</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#342 id=342 data-nosnippet>342</a>            member
+<a href=#343 id=343 data-nosnippet>343</a>                .receive_messages_for_group(<span class="kw-2">&amp;</span>message, sender_id, <span class="kw-2">&amp;</span>authentication_service)
+<a href=#344 id=344 data-nosnippet>344</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#345 id=345 data-nosnippet>345</a>        }
+<a href=#346 id=346 data-nosnippet>346</a>        <span class="comment">// Get the current tree and figure out who's still in the group.
+<a href=#347 id=347 data-nosnippet>347</a>        </span><span class="kw">let </span>sender = clients
+<a href=#348 id=348 data-nosnippet>348</a>            .get(sender_id)
+<a href=#349 id=349 data-nosnippet>349</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#350 id=350 data-nosnippet>350</a>            .read()
 <a href=#351 id=351 data-nosnippet>351</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#352 id=352 data-nosnippet>352</a>        group.members = sender
-<a href=#353 id=353 data-nosnippet>353</a>            .get_members_of_group(<span class="kw-2">&amp;</span>group.group_id)<span class="question-mark">?
-<a href=#354 id=354 data-nosnippet>354</a>            </span>.iter()
-<a href=#355 id=355 data-nosnippet>355</a>            .map(
-<a href=#356 id=356 data-nosnippet>356</a>                |Member {
-<a href=#357 id=357 data-nosnippet>357</a>                     index, credential, ..
-<a href=#358 id=358 data-nosnippet>358</a>                 }| { (index.usize(), credential.serialized_content().to_vec()) },
-<a href=#359 id=359 data-nosnippet>359</a>            )
-<a href=#360 id=360 data-nosnippet>360</a>            .collect();
-<a href=#361 id=361 data-nosnippet>361</a>        group.public_tree = sender_group.export_ratchet_tree();
-<a href=#362 id=362 data-nosnippet>362</a>        group.exporter_secret = sender_group
-<a href=#363 id=363 data-nosnippet>363</a>            .export_secret(sender.provider.crypto(), <span class="string">"test"</span>, <span class="kw-2">&amp;</span>[], <span class="number">32</span>)
-<a href=#364 id=364 data-nosnippet>364</a>            .map_err(ClientError::ExportSecretError)<span class="question-mark">?
-<a href=#365 id=365 data-nosnippet>365</a>            </span>.as_slice()
-<a href=#366 id=366 data-nosnippet>366</a>            .to_vec();
-<a href=#367 id=367 data-nosnippet>367</a>        <span class="prelude-val">Ok</span>(())
-<a href=#368 id=368 data-nosnippet>368</a>    }
-<a href=#369 id=369 data-nosnippet>369</a>
-<a href=#370 id=370 data-nosnippet>370</a>    <span class="doccomment">/// Check if the public tree and the exporter secret with label "test" and
-<a href=#371 id=371 data-nosnippet>371</a>    /// length of the given group is the same for each group member. It also has
-<a href=#372 id=372 data-nosnippet>372</a>    /// each group member encrypt an application message and delivers all of
-<a href=#373 id=373 data-nosnippet>373</a>    /// these messages to all other members. This function panics if any of the
-<a href=#374 id=374 data-nosnippet>374</a>    /// above tests fail.
-<a href=#375 id=375 data-nosnippet>375</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#376 id=376 data-nosnippet>376</a>    </span><span class="kw">pub async fn </span>check_group_states&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
-<a href=#377 id=377 data-nosnippet>377</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#378 id=378 data-nosnippet>378</a>        group: <span class="kw-2">&amp;mut </span>Group,
-<a href=#379 id=379 data-nosnippet>379</a>        authentication_service: AS,
-<a href=#380 id=380 data-nosnippet>380</a>    ) {
-<a href=#381 id=381 data-nosnippet>381</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#382 id=382 data-nosnippet>382</a>
-<a href=#383 id=383 data-nosnippet>383</a>        <span class="kw">let </span><span class="kw-2">mut </span>messages: Vec&lt;(Vec&lt;u8&gt;, MlsMessageOut)&gt; = Vec::new();
-<a href=#384 id=384 data-nosnippet>384</a>        <span class="kw">for </span>(<span class="kw">_</span>, m_id) <span class="kw">in </span><span class="kw-2">&amp;</span>group.members {
-<a href=#385 id=385 data-nosnippet>385</a>            <span class="kw">let </span>m = clients
-<a href=#386 id=386 data-nosnippet>386</a>                .get(m_id)
-<a href=#387 id=387 data-nosnippet>387</a>                .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#388 id=388 data-nosnippet>388</a>                .read()
-<a href=#389 id=389 data-nosnippet>389</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#390 id=390 data-nosnippet>390</a>            <span class="kw">let </span><span class="kw-2">mut </span>group_states = m.groups.write().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#391 id=391 data-nosnippet>391</a>            <span class="comment">// Some group members may not have received their welcome messages yet.
-<a href=#392 id=392 data-nosnippet>392</a>            </span><span class="kw">if let </span><span class="prelude-val">Some</span>(group_state) = group_states.get_mut(<span class="kw-2">&amp;</span>group.group_id) {
-<a href=#393 id=393 data-nosnippet>393</a>                <span class="macro">assert_eq!</span>(group_state.export_ratchet_tree(), group.public_tree);
-<a href=#394 id=394 data-nosnippet>394</a>                <span class="macro">assert_eq!</span>(
-<a href=#395 id=395 data-nosnippet>395</a>                    group_state
-<a href=#396 id=396 data-nosnippet>396</a>                        .export_secret(m.provider.crypto(), <span class="string">"test"</span>, <span class="kw-2">&amp;</span>[], <span class="number">32</span>)
-<a href=#397 id=397 data-nosnippet>397</a>                        .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#398 id=398 data-nosnippet>398</a>                        .as_slice(),
-<a href=#399 id=399 data-nosnippet>399</a>                    group.exporter_secret
-<a href=#400 id=400 data-nosnippet>400</a>                );
-<a href=#401 id=401 data-nosnippet>401</a>                <span class="comment">// Get the signature public key to read the signer from the
-<a href=#402 id=402 data-nosnippet>402</a>                // key store.
-<a href=#403 id=403 data-nosnippet>403</a>                </span><span class="kw">let </span>signature_pk = group_state.own_leaf().unwrap().signature_key();
-<a href=#404 id=404 data-nosnippet>404</a>                <span class="kw">let </span>signer = SignatureKeyPair::read(
-<a href=#405 id=405 data-nosnippet>405</a>                    m.provider.storage(),
-<a href=#406 id=406 data-nosnippet>406</a>                    signature_pk.as_slice(),
-<a href=#407 id=407 data-nosnippet>407</a>                    group_state.ciphersuite().signature_algorithm(),
-<a href=#408 id=408 data-nosnippet>408</a>                )
-<a href=#409 id=409 data-nosnippet>409</a>                .<span class="kw">await
-<a href=#410 id=410 data-nosnippet>410</a>                </span>.unwrap();
-<a href=#411 id=411 data-nosnippet>411</a>                <span class="kw">let </span>message = group_state
-<a href=#412 id=412 data-nosnippet>412</a>                    .create_message(<span class="kw-2">&amp;</span>m.provider, <span class="kw-2">&amp;</span>signer, <span class="string">"Hello World!"</span>.as_bytes())
-<a href=#413 id=413 data-nosnippet>413</a>                    .<span class="kw">await
-<a href=#414 id=414 data-nosnippet>414</a>                    </span>.expect(<span class="string">"Error composing message while checking group states."</span>);
-<a href=#415 id=415 data-nosnippet>415</a>                messages.push((m_id.to_vec(), message));
-<a href=#416 id=416 data-nosnippet>416</a>            }
-<a href=#417 id=417 data-nosnippet>417</a>        }
-<a href=#418 id=418 data-nosnippet>418</a>        drop(clients);
-<a href=#419 id=419 data-nosnippet>419</a>        <span class="kw">for </span>(sender_id, message) <span class="kw">in </span>messages {
-<a href=#420 id=420 data-nosnippet>420</a>            <span class="self">self</span>.distribute_to_members(<span class="kw-2">&amp;</span>sender_id, group, <span class="kw-2">&amp;</span>message.into(), <span class="kw-2">&amp;</span>authentication_service)
-<a href=#421 id=421 data-nosnippet>421</a>                .<span class="kw">await
-<a href=#422 id=422 data-nosnippet>422</a>                </span>.expect(<span class="string">"Error sending messages to clients while checking group states."</span>);
-<a href=#423 id=423 data-nosnippet>423</a>        }
-<a href=#424 id=424 data-nosnippet>424</a>    }
-<a href=#425 id=425 data-nosnippet>425</a>
-<a href=#426 id=426 data-nosnippet>426</a>    <span class="doccomment">/// Get `number_of_members` new members for the given group `group` for use
-<a href=#427 id=427 data-nosnippet>427</a>    /// with the `add_members` function. If not enough clients are left that are
-<a href=#428 id=428 data-nosnippet>428</a>    /// not already members of this group, this function will return an error.
-<a href=#429 id=429 data-nosnippet>429</a>    /// TODO #310: Make this function ensure that the given members support the
-<a href=#430 id=430 data-nosnippet>430</a>    /// ciphersuite of the group.
-<a href=#431 id=431 data-nosnippet>431</a>    </span><span class="kw">pub fn </span>random_new_members_for_group(
-<a href=#432 id=432 data-nosnippet>432</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#433 id=433 data-nosnippet>433</a>        group: <span class="kw-2">&amp;</span>Group,
-<a href=#434 id=434 data-nosnippet>434</a>        number_of_members: usize,
-<a href=#435 id=435 data-nosnippet>435</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;Vec&lt;Vec&lt;u8&gt;&gt;, SetupError&lt;Provider::StorageError&gt;&gt; {
-<a href=#436 id=436 data-nosnippet>436</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#437 id=437 data-nosnippet>437</a>        <span class="kw">if </span>number_of_members + group.members.len() &gt; clients.len() {
-<a href=#438 id=438 data-nosnippet>438</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(SetupError::NotEnoughClients);
-<a href=#439 id=439 data-nosnippet>439</a>        }
-<a href=#440 id=440 data-nosnippet>440</a>        <span class="kw">let </span><span class="kw-2">mut </span>new_member_ids: Vec&lt;Vec&lt;u8&gt;&gt; = Vec::new();
-<a href=#441 id=441 data-nosnippet>441</a>
-<a href=#442 id=442 data-nosnippet>442</a>        <span class="kw">for _ in </span><span class="number">0</span>..number_of_members {
-<a href=#443 id=443 data-nosnippet>443</a>            <span class="kw">let </span>is_in_new_members = |client_id| {
-<a href=#444 id=444 data-nosnippet>444</a>                new_member_ids
-<a href=#445 id=445 data-nosnippet>445</a>                    .iter()
-<a href=#446 id=446 data-nosnippet>446</a>                    .any(|new_member_id| client_id == new_member_id)
-<a href=#447 id=447 data-nosnippet>447</a>            };
-<a href=#448 id=448 data-nosnippet>448</a>            <span class="kw">let </span>is_in_group = |client_id| {
-<a href=#449 id=449 data-nosnippet>449</a>                group
-<a href=#450 id=450 data-nosnippet>450</a>                    .members
-<a href=#451 id=451 data-nosnippet>451</a>                    .iter()
-<a href=#452 id=452 data-nosnippet>452</a>                    .any(|(<span class="kw">_</span>, member_id)| client_id == member_id)
-<a href=#453 id=453 data-nosnippet>453</a>            };
-<a href=#454 id=454 data-nosnippet>454</a>            <span class="kw">let </span>new_member_id = clients
-<a href=#455 id=455 data-nosnippet>455</a>                .keys()
-<a href=#456 id=456 data-nosnippet>456</a>                .find(|<span class="kw-2">&amp;</span>client_id| !is_in_group(client_id) &amp;&amp; !is_in_new_members(client_id))
-<a href=#457 id=457 data-nosnippet>457</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#458 id=458 data-nosnippet>458</a>            new_member_ids.push(new_member_id.clone());
-<a href=#459 id=459 data-nosnippet>459</a>        }
-<a href=#460 id=460 data-nosnippet>460</a>        <span class="prelude-val">Ok</span>(new_member_ids)
-<a href=#461 id=461 data-nosnippet>461</a>    }
-<a href=#462 id=462 data-nosnippet>462</a>
-<a href=#463 id=463 data-nosnippet>463</a>    <span class="doccomment">/// Have a random client create a new group with ciphersuite `ciphersuite`
-<a href=#464 id=464 data-nosnippet>464</a>    /// and return the `GroupId`. Only works reliably if all clients support all
-<a href=#465 id=465 data-nosnippet>465</a>    /// ciphersuites, as it will throw an error if the randomly chosen client
-<a href=#466 id=466 data-nosnippet>466</a>    /// does not support the given ciphersuite. TODO #310: Fix to always work
-<a href=#467 id=467 data-nosnippet>467</a>    /// reliably, probably by introducing a mapping from ciphersuite to the set
-<a href=#468 id=468 data-nosnippet>468</a>    /// of client ids supporting it.
-<a href=#469 id=469 data-nosnippet>469</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#470 id=470 data-nosnippet>470</a>    </span><span class="kw">pub async fn </span>create_group(
-<a href=#471 id=471 data-nosnippet>471</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#472 id=472 data-nosnippet>472</a>        ciphersuite: Ciphersuite,
-<a href=#473 id=473 data-nosnippet>473</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;GroupId, SetupError&lt;Provider::StorageError&gt;&gt; {
-<a href=#474 id=474 data-nosnippet>474</a>        <span class="comment">// Pick a random group creator.
-<a href=#475 id=475 data-nosnippet>475</a>        </span><span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#476 id=476 data-nosnippet>476</a>        <span class="kw">let </span>group_creator_id = ((rand::rng().next_u32() <span class="kw">as </span>usize) % clients.len())
-<a href=#477 id=477 data-nosnippet>477</a>            .to_be_bytes()
-<a href=#478 id=478 data-nosnippet>478</a>            .to_vec();
-<a href=#479 id=479 data-nosnippet>479</a>        <span class="kw">let </span>group_creator = clients
-<a href=#480 id=480 data-nosnippet>480</a>            .get(<span class="kw-2">&amp;</span>group_creator_id)
-<a href=#481 id=481 data-nosnippet>481</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
-<a href=#482 id=482 data-nosnippet>482</a>            .read()
-<a href=#483 id=483 data-nosnippet>483</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#484 id=484 data-nosnippet>484</a>        <span class="kw">let </span><span class="kw-2">mut </span>groups = <span class="self">self</span>.groups.write().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#485 id=485 data-nosnippet>485</a>        <span class="kw">let </span>group_id = group_creator
-<a href=#486 id=486 data-nosnippet>486</a>            .create_group(<span class="self">self</span>.default_mgp.clone(), ciphersuite)
-<a href=#487 id=487 data-nosnippet>487</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#488 id=488 data-nosnippet>488</a>        <span class="kw">let </span>creator_groups = group_creator
-<a href=#489 id=489 data-nosnippet>489</a>            .groups
-<a href=#490 id=490 data-nosnippet>490</a>            .read()
-<a href=#491 id=491 data-nosnippet>491</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#492 id=492 data-nosnippet>492</a>        <span class="kw">let </span>group = creator_groups
-<a href=#493 id=493 data-nosnippet>493</a>            .get(<span class="kw-2">&amp;</span>group_id)
-<a href=#494 id=494 data-nosnippet>494</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#495 id=495 data-nosnippet>495</a>        <span class="kw">let </span>public_tree = group.export_ratchet_tree();
-<a href=#496 id=496 data-nosnippet>496</a>        <span class="kw">let </span>exporter_secret = group
-<a href=#497 id=497 data-nosnippet>497</a>            .export_secret(group_creator.provider.crypto(), <span class="string">"test"</span>, <span class="kw-2">&amp;</span>[], <span class="number">32</span>)<span class="question-mark">?
-<a href=#498 id=498 data-nosnippet>498</a>            </span>.as_slice()
-<a href=#499 id=499 data-nosnippet>499</a>            .to_vec();
-<a href=#500 id=500 data-nosnippet>500</a>        <span class="kw">let </span>member_ids = <span class="macro">vec!</span>[(<span class="number">0</span>, group_creator_id)];
-<a href=#501 id=501 data-nosnippet>501</a>        <span class="kw">let </span>group = Group {
-<a href=#502 id=502 data-nosnippet>502</a>            group_id: group_id.clone(),
-<a href=#503 id=503 data-nosnippet>503</a>            members: member_ids,
-<a href=#504 id=504 data-nosnippet>504</a>            ciphersuite,
-<a href=#505 id=505 data-nosnippet>505</a>            group_config: <span class="self">self</span>.default_mgp.join_config.clone(),
-<a href=#506 id=506 data-nosnippet>506</a>            public_tree,
-<a href=#507 id=507 data-nosnippet>507</a>            exporter_secret,
-<a href=#508 id=508 data-nosnippet>508</a>        };
-<a href=#509 id=509 data-nosnippet>509</a>        groups.insert(group_id.clone(), group);
-<a href=#510 id=510 data-nosnippet>510</a>        <span class="prelude-val">Ok</span>(group_id)
-<a href=#511 id=511 data-nosnippet>511</a>    }
-<a href=#512 id=512 data-nosnippet>512</a>
-<a href=#513 id=513 data-nosnippet>513</a>    <span class="doccomment">/// Create a random group of size `group_size` and return the `GroupId`
-<a href=#514 id=514 data-nosnippet>514</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#515 id=515 data-nosnippet>515</a>    </span><span class="kw">pub async fn </span>create_random_group&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
-<a href=#516 id=516 data-nosnippet>516</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#517 id=517 data-nosnippet>517</a>        target_group_size: usize,
-<a href=#518 id=518 data-nosnippet>518</a>        ciphersuite: Ciphersuite,
-<a href=#519 id=519 data-nosnippet>519</a>        authentication_service: AS,
-<a href=#520 id=520 data-nosnippet>520</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;GroupId, SetupError&lt;Provider::StorageError&gt;&gt; {
-<a href=#521 id=521 data-nosnippet>521</a>        <span class="comment">// Create the initial group.
-<a href=#522 id=522 data-nosnippet>522</a>        </span><span class="kw">let </span>group_id = <span class="self">self</span>.create_group(ciphersuite).<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#523 id=523 data-nosnippet>523</a>
-<a href=#524 id=524 data-nosnippet>524</a>        <span class="kw">let </span><span class="kw-2">mut </span>groups = <span class="self">self</span>.groups.write().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#525 id=525 data-nosnippet>525</a>        <span class="kw">let </span>group = groups
-<a href=#526 id=526 data-nosnippet>526</a>            .get_mut(<span class="kw-2">&amp;</span>group_id)
-<a href=#527 id=527 data-nosnippet>527</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#352 id=352 data-nosnippet>352</a>        <span class="kw">let </span>sender_groups = sender.groups.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#353 id=353 data-nosnippet>353</a>        <span class="kw">let </span>sender_group = sender_groups
+<a href=#354 id=354 data-nosnippet>354</a>            .get(<span class="kw-2">&amp;</span>group.group_id)
+<a href=#355 id=355 data-nosnippet>355</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#356 id=356 data-nosnippet>356</a>        group.members = sender
+<a href=#357 id=357 data-nosnippet>357</a>            .get_members_of_group(<span class="kw-2">&amp;</span>group.group_id)<span class="question-mark">?
+<a href=#358 id=358 data-nosnippet>358</a>            </span>.iter()
+<a href=#359 id=359 data-nosnippet>359</a>            .map(
+<a href=#360 id=360 data-nosnippet>360</a>                |Member {
+<a href=#361 id=361 data-nosnippet>361</a>                     index, credential, ..
+<a href=#362 id=362 data-nosnippet>362</a>                 }| { (index.usize(), credential.serialized_content().to_vec()) },
+<a href=#363 id=363 data-nosnippet>363</a>            )
+<a href=#364 id=364 data-nosnippet>364</a>            .collect();
+<a href=#365 id=365 data-nosnippet>365</a>        group.public_tree = sender_group.export_ratchet_tree();
+<a href=#366 id=366 data-nosnippet>366</a>        group.exporter_secret = sender_group
+<a href=#367 id=367 data-nosnippet>367</a>            .export_secret(sender.provider.crypto(), <span class="string">"test"</span>, <span class="kw-2">&amp;</span>[], <span class="number">32</span>)
+<a href=#368 id=368 data-nosnippet>368</a>            .map_err(ClientError::ExportSecretError)<span class="question-mark">?
+<a href=#369 id=369 data-nosnippet>369</a>            </span>.as_slice()
+<a href=#370 id=370 data-nosnippet>370</a>            .to_vec();
+<a href=#371 id=371 data-nosnippet>371</a>        <span class="prelude-val">Ok</span>(())
+<a href=#372 id=372 data-nosnippet>372</a>    }
+<a href=#373 id=373 data-nosnippet>373</a>
+<a href=#374 id=374 data-nosnippet>374</a>    <span class="doccomment">/// Check if the public tree and the exporter secret with label "test" and
+<a href=#375 id=375 data-nosnippet>375</a>    /// length of the given group is the same for each group member. It also has
+<a href=#376 id=376 data-nosnippet>376</a>    /// each group member encrypt an application message and delivers all of
+<a href=#377 id=377 data-nosnippet>377</a>    /// these messages to all other members. This function panics if any of the
+<a href=#378 id=378 data-nosnippet>378</a>    /// above tests fail.
+<a href=#379 id=379 data-nosnippet>379</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#380 id=380 data-nosnippet>380</a>    </span><span class="kw">pub async fn </span>check_group_states&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
+<a href=#381 id=381 data-nosnippet>381</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#382 id=382 data-nosnippet>382</a>        group: <span class="kw-2">&amp;mut </span>Group,
+<a href=#383 id=383 data-nosnippet>383</a>        authentication_service: AS,
+<a href=#384 id=384 data-nosnippet>384</a>    ) {
+<a href=#385 id=385 data-nosnippet>385</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#386 id=386 data-nosnippet>386</a>
+<a href=#387 id=387 data-nosnippet>387</a>        <span class="kw">let </span><span class="kw-2">mut </span>messages: Vec&lt;(Vec&lt;u8&gt;, MlsMessageOut)&gt; = Vec::new();
+<a href=#388 id=388 data-nosnippet>388</a>        <span class="kw">for </span>(<span class="kw">_</span>, m_id) <span class="kw">in </span><span class="kw-2">&amp;</span>group.members {
+<a href=#389 id=389 data-nosnippet>389</a>            <span class="kw">let </span>m = clients
+<a href=#390 id=390 data-nosnippet>390</a>                .get(m_id)
+<a href=#391 id=391 data-nosnippet>391</a>                .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#392 id=392 data-nosnippet>392</a>                .read()
+<a href=#393 id=393 data-nosnippet>393</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#394 id=394 data-nosnippet>394</a>            <span class="kw">let </span><span class="kw-2">mut </span>group_states = m.groups.write().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#395 id=395 data-nosnippet>395</a>            <span class="comment">// Some group members may not have received their welcome messages yet.
+<a href=#396 id=396 data-nosnippet>396</a>            </span><span class="kw">if let </span><span class="prelude-val">Some</span>(group_state) = group_states.get_mut(<span class="kw-2">&amp;</span>group.group_id) {
+<a href=#397 id=397 data-nosnippet>397</a>                <span class="macro">assert_eq!</span>(group_state.export_ratchet_tree(), group.public_tree);
+<a href=#398 id=398 data-nosnippet>398</a>                <span class="macro">assert_eq!</span>(
+<a href=#399 id=399 data-nosnippet>399</a>                    group_state
+<a href=#400 id=400 data-nosnippet>400</a>                        .export_secret(m.provider.crypto(), <span class="string">"test"</span>, <span class="kw-2">&amp;</span>[], <span class="number">32</span>)
+<a href=#401 id=401 data-nosnippet>401</a>                        .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#402 id=402 data-nosnippet>402</a>                        .as_slice(),
+<a href=#403 id=403 data-nosnippet>403</a>                    group.exporter_secret
+<a href=#404 id=404 data-nosnippet>404</a>                );
+<a href=#405 id=405 data-nosnippet>405</a>                <span class="comment">// Get the signature public key to read the signer from the
+<a href=#406 id=406 data-nosnippet>406</a>                // key store.
+<a href=#407 id=407 data-nosnippet>407</a>                </span><span class="kw">let </span>signature_pk = group_state.own_leaf().unwrap().signature_key();
+<a href=#408 id=408 data-nosnippet>408</a>                <span class="kw">let </span>signature_keys = SignatureKeyPair::read(
+<a href=#409 id=409 data-nosnippet>409</a>                    m.provider.storage(),
+<a href=#410 id=410 data-nosnippet>410</a>                    signature_pk.as_slice(),
+<a href=#411 id=411 data-nosnippet>411</a>                    group_state.ciphersuite().signature_algorithm(),
+<a href=#412 id=412 data-nosnippet>412</a>                )
+<a href=#413 id=413 data-nosnippet>413</a>                .<span class="kw">await
+<a href=#414 id=414 data-nosnippet>414</a>                </span>.unwrap();
+<a href=#415 id=415 data-nosnippet>415</a>                <span class="kw">let </span>signer = signature_keys.signer(m.provider.crypto());
+<a href=#416 id=416 data-nosnippet>416</a>                <span class="kw">let </span>message = group_state
+<a href=#417 id=417 data-nosnippet>417</a>                    .create_message(<span class="kw-2">&amp;</span>m.provider, <span class="kw-2">&amp;</span>signer, <span class="string">"Hello World!"</span>.as_bytes())
+<a href=#418 id=418 data-nosnippet>418</a>                    .<span class="kw">await
+<a href=#419 id=419 data-nosnippet>419</a>                    </span>.expect(<span class="string">"Error composing message while checking group states."</span>);
+<a href=#420 id=420 data-nosnippet>420</a>                messages.push((m_id.to_vec(), message));
+<a href=#421 id=421 data-nosnippet>421</a>            }
+<a href=#422 id=422 data-nosnippet>422</a>        }
+<a href=#423 id=423 data-nosnippet>423</a>        drop(clients);
+<a href=#424 id=424 data-nosnippet>424</a>        <span class="kw">for </span>(sender_id, message) <span class="kw">in </span>messages {
+<a href=#425 id=425 data-nosnippet>425</a>            <span class="self">self</span>.distribute_to_members(<span class="kw-2">&amp;</span>sender_id, group, <span class="kw-2">&amp;</span>message.into(), <span class="kw-2">&amp;</span>authentication_service)
+<a href=#426 id=426 data-nosnippet>426</a>                .<span class="kw">await
+<a href=#427 id=427 data-nosnippet>427</a>                </span>.expect(<span class="string">"Error sending messages to clients while checking group states."</span>);
+<a href=#428 id=428 data-nosnippet>428</a>        }
+<a href=#429 id=429 data-nosnippet>429</a>    }
+<a href=#430 id=430 data-nosnippet>430</a>
+<a href=#431 id=431 data-nosnippet>431</a>    <span class="doccomment">/// Get `number_of_members` new members for the given group `group` for use
+<a href=#432 id=432 data-nosnippet>432</a>    /// with the `add_members` function. If not enough clients are left that are
+<a href=#433 id=433 data-nosnippet>433</a>    /// not already members of this group, this function will return an error.
+<a href=#434 id=434 data-nosnippet>434</a>    /// TODO #310: Make this function ensure that the given members support the
+<a href=#435 id=435 data-nosnippet>435</a>    /// ciphersuite of the group.
+<a href=#436 id=436 data-nosnippet>436</a>    </span><span class="kw">pub fn </span>random_new_members_for_group(
+<a href=#437 id=437 data-nosnippet>437</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#438 id=438 data-nosnippet>438</a>        group: <span class="kw-2">&amp;</span>Group,
+<a href=#439 id=439 data-nosnippet>439</a>        number_of_members: usize,
+<a href=#440 id=440 data-nosnippet>440</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;Vec&lt;Vec&lt;u8&gt;&gt;, SetupError&lt;Provider::StorageError&gt;&gt; {
+<a href=#441 id=441 data-nosnippet>441</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#442 id=442 data-nosnippet>442</a>        <span class="kw">if </span>number_of_members + group.members.len() &gt; clients.len() {
+<a href=#443 id=443 data-nosnippet>443</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(SetupError::NotEnoughClients);
+<a href=#444 id=444 data-nosnippet>444</a>        }
+<a href=#445 id=445 data-nosnippet>445</a>        <span class="kw">let </span><span class="kw-2">mut </span>new_member_ids: Vec&lt;Vec&lt;u8&gt;&gt; = Vec::new();
+<a href=#446 id=446 data-nosnippet>446</a>
+<a href=#447 id=447 data-nosnippet>447</a>        <span class="kw">for _ in </span><span class="number">0</span>..number_of_members {
+<a href=#448 id=448 data-nosnippet>448</a>            <span class="kw">let </span>is_in_new_members = |client_id| {
+<a href=#449 id=449 data-nosnippet>449</a>                new_member_ids
+<a href=#450 id=450 data-nosnippet>450</a>                    .iter()
+<a href=#451 id=451 data-nosnippet>451</a>                    .any(|new_member_id| client_id == new_member_id)
+<a href=#452 id=452 data-nosnippet>452</a>            };
+<a href=#453 id=453 data-nosnippet>453</a>            <span class="kw">let </span>is_in_group = |client_id| {
+<a href=#454 id=454 data-nosnippet>454</a>                group
+<a href=#455 id=455 data-nosnippet>455</a>                    .members
+<a href=#456 id=456 data-nosnippet>456</a>                    .iter()
+<a href=#457 id=457 data-nosnippet>457</a>                    .any(|(<span class="kw">_</span>, member_id)| client_id == member_id)
+<a href=#458 id=458 data-nosnippet>458</a>            };
+<a href=#459 id=459 data-nosnippet>459</a>            <span class="kw">let </span>new_member_id = clients
+<a href=#460 id=460 data-nosnippet>460</a>                .keys()
+<a href=#461 id=461 data-nosnippet>461</a>                .find(|<span class="kw-2">&amp;</span>client_id| !is_in_group(client_id) &amp;&amp; !is_in_new_members(client_id))
+<a href=#462 id=462 data-nosnippet>462</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#463 id=463 data-nosnippet>463</a>            new_member_ids.push(new_member_id.clone());
+<a href=#464 id=464 data-nosnippet>464</a>        }
+<a href=#465 id=465 data-nosnippet>465</a>        <span class="prelude-val">Ok</span>(new_member_ids)
+<a href=#466 id=466 data-nosnippet>466</a>    }
+<a href=#467 id=467 data-nosnippet>467</a>
+<a href=#468 id=468 data-nosnippet>468</a>    <span class="doccomment">/// Have a random client create a new group with ciphersuite `ciphersuite`
+<a href=#469 id=469 data-nosnippet>469</a>    /// and return the `GroupId`. Only works reliably if all clients support all
+<a href=#470 id=470 data-nosnippet>470</a>    /// ciphersuites, as it will throw an error if the randomly chosen client
+<a href=#471 id=471 data-nosnippet>471</a>    /// does not support the given ciphersuite. TODO #310: Fix to always work
+<a href=#472 id=472 data-nosnippet>472</a>    /// reliably, probably by introducing a mapping from ciphersuite to the set
+<a href=#473 id=473 data-nosnippet>473</a>    /// of client ids supporting it.
+<a href=#474 id=474 data-nosnippet>474</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#475 id=475 data-nosnippet>475</a>    </span><span class="kw">pub async fn </span>create_group(
+<a href=#476 id=476 data-nosnippet>476</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#477 id=477 data-nosnippet>477</a>        ciphersuite: Ciphersuite,
+<a href=#478 id=478 data-nosnippet>478</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;GroupId, SetupError&lt;Provider::StorageError&gt;&gt; {
+<a href=#479 id=479 data-nosnippet>479</a>        <span class="comment">// Pick a random group creator.
+<a href=#480 id=480 data-nosnippet>480</a>        </span><span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#481 id=481 data-nosnippet>481</a>        <span class="kw">let </span>group_creator_id = ((rand::rng().next_u32() <span class="kw">as </span>usize) % clients.len())
+<a href=#482 id=482 data-nosnippet>482</a>            .to_be_bytes()
+<a href=#483 id=483 data-nosnippet>483</a>            .to_vec();
+<a href=#484 id=484 data-nosnippet>484</a>        <span class="kw">let </span>group_creator = clients
+<a href=#485 id=485 data-nosnippet>485</a>            .get(<span class="kw-2">&amp;</span>group_creator_id)
+<a href=#486 id=486 data-nosnippet>486</a>            .expect(<span class="string">"An unexpected error occurred."</span>)
+<a href=#487 id=487 data-nosnippet>487</a>            .read()
+<a href=#488 id=488 data-nosnippet>488</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#489 id=489 data-nosnippet>489</a>        <span class="kw">let </span><span class="kw-2">mut </span>groups = <span class="self">self</span>.groups.write().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#490 id=490 data-nosnippet>490</a>        <span class="kw">let </span>group_id = group_creator
+<a href=#491 id=491 data-nosnippet>491</a>            .create_group(<span class="self">self</span>.default_mgp.clone(), ciphersuite)
+<a href=#492 id=492 data-nosnippet>492</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#493 id=493 data-nosnippet>493</a>        <span class="kw">let </span>creator_groups = group_creator
+<a href=#494 id=494 data-nosnippet>494</a>            .groups
+<a href=#495 id=495 data-nosnippet>495</a>            .read()
+<a href=#496 id=496 data-nosnippet>496</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#497 id=497 data-nosnippet>497</a>        <span class="kw">let </span>group = creator_groups
+<a href=#498 id=498 data-nosnippet>498</a>            .get(<span class="kw-2">&amp;</span>group_id)
+<a href=#499 id=499 data-nosnippet>499</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#500 id=500 data-nosnippet>500</a>        <span class="kw">let </span>public_tree = group.export_ratchet_tree();
+<a href=#501 id=501 data-nosnippet>501</a>        <span class="kw">let </span>exporter_secret = group
+<a href=#502 id=502 data-nosnippet>502</a>            .export_secret(group_creator.provider.crypto(), <span class="string">"test"</span>, <span class="kw-2">&amp;</span>[], <span class="number">32</span>)<span class="question-mark">?
+<a href=#503 id=503 data-nosnippet>503</a>            </span>.as_slice()
+<a href=#504 id=504 data-nosnippet>504</a>            .to_vec();
+<a href=#505 id=505 data-nosnippet>505</a>        <span class="kw">let </span>member_ids = <span class="macro">vec!</span>[(<span class="number">0</span>, group_creator_id)];
+<a href=#506 id=506 data-nosnippet>506</a>        <span class="kw">let </span>group = Group {
+<a href=#507 id=507 data-nosnippet>507</a>            group_id: group_id.clone(),
+<a href=#508 id=508 data-nosnippet>508</a>            members: member_ids,
+<a href=#509 id=509 data-nosnippet>509</a>            ciphersuite,
+<a href=#510 id=510 data-nosnippet>510</a>            group_config: <span class="self">self</span>.default_mgp.join_config.clone(),
+<a href=#511 id=511 data-nosnippet>511</a>            public_tree,
+<a href=#512 id=512 data-nosnippet>512</a>            exporter_secret,
+<a href=#513 id=513 data-nosnippet>513</a>        };
+<a href=#514 id=514 data-nosnippet>514</a>        groups.insert(group_id.clone(), group);
+<a href=#515 id=515 data-nosnippet>515</a>        <span class="prelude-val">Ok</span>(group_id)
+<a href=#516 id=516 data-nosnippet>516</a>    }
+<a href=#517 id=517 data-nosnippet>517</a>
+<a href=#518 id=518 data-nosnippet>518</a>    <span class="doccomment">/// Create a random group of size `group_size` and return the `GroupId`
+<a href=#519 id=519 data-nosnippet>519</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#520 id=520 data-nosnippet>520</a>    </span><span class="kw">pub async fn </span>create_random_group&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
+<a href=#521 id=521 data-nosnippet>521</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#522 id=522 data-nosnippet>522</a>        target_group_size: usize,
+<a href=#523 id=523 data-nosnippet>523</a>        ciphersuite: Ciphersuite,
+<a href=#524 id=524 data-nosnippet>524</a>        authentication_service: AS,
+<a href=#525 id=525 data-nosnippet>525</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;GroupId, SetupError&lt;Provider::StorageError&gt;&gt; {
+<a href=#526 id=526 data-nosnippet>526</a>        <span class="comment">// Create the initial group.
+<a href=#527 id=527 data-nosnippet>527</a>        </span><span class="kw">let </span>group_id = <span class="self">self</span>.create_group(ciphersuite).<span class="kw">await</span><span class="question-mark">?</span>;
 <a href=#528 id=528 data-nosnippet>528</a>
-<a href=#529 id=529 data-nosnippet>529</a>        <span class="comment">// Get new members to add to the group.
-<a href=#530 id=530 data-nosnippet>530</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>new_members = <span class="self">self</span>.random_new_members_for_group(group, target_group_size - <span class="number">1</span>)<span class="question-mark">?</span>;
-<a href=#531 id=531 data-nosnippet>531</a>
-<a href=#532 id=532 data-nosnippet>532</a>        <span class="comment">// Add new members bit by bit.
-<a href=#533 id=533 data-nosnippet>533</a>        </span><span class="kw">while </span>!new_members.is_empty() {
-<a href=#534 id=534 data-nosnippet>534</a>            <span class="comment">// Pick a random adder.
-<a href=#535 id=535 data-nosnippet>535</a>            </span><span class="kw">let </span>adder_id = group.random_group_member();
-<a href=#536 id=536 data-nosnippet>536</a>            <span class="comment">// Add between 1 and 5 new members.
-<a href=#537 id=537 data-nosnippet>537</a>            </span><span class="kw">let </span>number_of_adds = ((rand::rng().next_u32() <span class="kw">as </span>usize) % <span class="number">5 </span>% new_members.len()) + <span class="number">1</span>;
-<a href=#538 id=538 data-nosnippet>538</a>            <span class="kw">let </span>members_to_add = new_members.drain(<span class="number">0</span>..number_of_adds).collect();
-<a href=#539 id=539 data-nosnippet>539</a>            <span class="self">self</span>.add_clients(
-<a href=#540 id=540 data-nosnippet>540</a>                ActionType::Commit,
-<a href=#541 id=541 data-nosnippet>541</a>                group,
-<a href=#542 id=542 data-nosnippet>542</a>                <span class="kw-2">&amp;</span>adder_id.<span class="number">1</span>,
-<a href=#543 id=543 data-nosnippet>543</a>                members_to_add,
-<a href=#544 id=544 data-nosnippet>544</a>                <span class="kw-2">&amp;</span>authentication_service,
-<a href=#545 id=545 data-nosnippet>545</a>            )
-<a href=#546 id=546 data-nosnippet>546</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#547 id=547 data-nosnippet>547</a>        }
-<a href=#548 id=548 data-nosnippet>548</a>        <span class="prelude-val">Ok</span>(group_id)
-<a href=#549 id=549 data-nosnippet>549</a>    }
-<a href=#550 id=550 data-nosnippet>550</a>
-<a href=#551 id=551 data-nosnippet>551</a>    <span class="doccomment">/// Have the client with identity `client_id` either propose or commit
-<a href=#552 id=552 data-nosnippet>552</a>    /// (depending on `action_type`) a self update in group `group`. Will throw
-<a href=#553 id=553 data-nosnippet>553</a>    /// an error if the client is not actually a member of group `group`.
-<a href=#554 id=554 data-nosnippet>554</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#555 id=555 data-nosnippet>555</a>    </span><span class="kw">pub async fn </span>self_update&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
-<a href=#556 id=556 data-nosnippet>556</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#557 id=557 data-nosnippet>557</a>        action_type: ActionType,
-<a href=#558 id=558 data-nosnippet>558</a>        group: <span class="kw-2">&amp;mut </span>Group,
-<a href=#559 id=559 data-nosnippet>559</a>        client_id: <span class="kw-2">&amp;</span>[u8],
-<a href=#560 id=560 data-nosnippet>560</a>        leaf_node_parameters: LeafNodeParameters,
-<a href=#561 id=561 data-nosnippet>561</a>        authentication_service: <span class="kw-2">&amp;</span>AS,
-<a href=#562 id=562 data-nosnippet>562</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), SetupError&lt;Provider::StorageError&gt;&gt; {
-<a href=#563 id=563 data-nosnippet>563</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#564 id=564 data-nosnippet>564</a>        <span class="kw">let </span>client = clients
-<a href=#565 id=565 data-nosnippet>565</a>            .get(client_id)
-<a href=#566 id=566 data-nosnippet>566</a>            .ok_or(SetupError::UnknownClientId)<span class="question-mark">?
-<a href=#567 id=567 data-nosnippet>567</a>            </span>.read()
-<a href=#568 id=568 data-nosnippet>568</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#569 id=569 data-nosnippet>569</a>        <span class="kw">let </span>(messages, welcome_option, <span class="kw">_</span>) = client
-<a href=#570 id=570 data-nosnippet>570</a>            .self_update(action_type, <span class="kw-2">&amp;</span>group.group_id, leaf_node_parameters)
-<a href=#571 id=571 data-nosnippet>571</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#572 id=572 data-nosnippet>572</a>        <span class="self">self</span>.distribute_to_members(
-<a href=#573 id=573 data-nosnippet>573</a>            <span class="kw-2">&amp;</span>client.identity,
-<a href=#574 id=574 data-nosnippet>574</a>            group,
-<a href=#575 id=575 data-nosnippet>575</a>            <span class="kw-2">&amp;</span>messages.into(),
-<a href=#576 id=576 data-nosnippet>576</a>            authentication_service,
-<a href=#577 id=577 data-nosnippet>577</a>        )
-<a href=#578 id=578 data-nosnippet>578</a>        .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#579 id=579 data-nosnippet>579</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(welcome) = welcome_option {
-<a href=#580 id=580 data-nosnippet>580</a>            <span class="self">self</span>.deliver_welcome(welcome, group).<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#581 id=581 data-nosnippet>581</a>        }
-<a href=#582 id=582 data-nosnippet>582</a>        <span class="prelude-val">Ok</span>(())
-<a href=#583 id=583 data-nosnippet>583</a>    }
-<a href=#584 id=584 data-nosnippet>584</a>
-<a href=#585 id=585 data-nosnippet>585</a>    <span class="doccomment">/// Has the `adder` either propose or commit (depending on the
-<a href=#586 id=586 data-nosnippet>586</a>    /// `action_type`) an add of the `addee` to the Group `group`. Returns an
-<a href=#587 id=587 data-nosnippet>587</a>    /// error if
-<a href=#588 id=588 data-nosnippet>588</a>    /// * the `adder` is not part of the group
-<a href=#589 id=589 data-nosnippet>589</a>    /// * the `addee` is already part of the group
-<a href=#590 id=590 data-nosnippet>590</a>    /// * the `addee` doesn't support the group's ciphersuite.
-<a href=#591 id=591 data-nosnippet>591</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#592 id=592 data-nosnippet>592</a>    </span><span class="kw">pub async fn </span>add_clients&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
-<a href=#593 id=593 data-nosnippet>593</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#594 id=594 data-nosnippet>594</a>        action_type: ActionType,
-<a href=#595 id=595 data-nosnippet>595</a>        group: <span class="kw-2">&amp;mut </span>Group,
-<a href=#596 id=596 data-nosnippet>596</a>        adder_id: <span class="kw-2">&amp;</span>[u8],
-<a href=#597 id=597 data-nosnippet>597</a>        addees: Vec&lt;Vec&lt;u8&gt;&gt;,
-<a href=#598 id=598 data-nosnippet>598</a>        authentication_service: <span class="kw-2">&amp;</span>AS,
-<a href=#599 id=599 data-nosnippet>599</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), SetupError&lt;Provider::StorageError&gt;&gt; {
-<a href=#600 id=600 data-nosnippet>600</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#601 id=601 data-nosnippet>601</a>        <span class="kw">let </span>adder = clients
-<a href=#602 id=602 data-nosnippet>602</a>            .get(adder_id)
-<a href=#603 id=603 data-nosnippet>603</a>            .ok_or(SetupError::UnknownClientId)<span class="question-mark">?
-<a href=#604 id=604 data-nosnippet>604</a>            </span>.read()
-<a href=#605 id=605 data-nosnippet>605</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#606 id=606 data-nosnippet>606</a>        <span class="kw">if </span>group
-<a href=#607 id=607 data-nosnippet>607</a>            .members
-<a href=#608 id=608 data-nosnippet>608</a>            .iter()
-<a href=#609 id=609 data-nosnippet>609</a>            .any(|(<span class="kw">_</span>, id)| addees.iter().any(|client_id| client_id == id))
-<a href=#610 id=610 data-nosnippet>610</a>        {
-<a href=#611 id=611 data-nosnippet>611</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(SetupError::ClientAlreadyInGroup);
-<a href=#612 id=612 data-nosnippet>612</a>        }
-<a href=#613 id=613 data-nosnippet>613</a>        <span class="kw">let </span><span class="kw-2">mut </span>key_packages = Vec::new();
-<a href=#614 id=614 data-nosnippet>614</a>        <span class="kw">for </span>addee_id <span class="kw">in </span><span class="kw-2">&amp;</span>addees {
-<a href=#615 id=615 data-nosnippet>615</a>            <span class="kw">let </span>addee = clients
-<a href=#616 id=616 data-nosnippet>616</a>                .get(addee_id)
-<a href=#617 id=617 data-nosnippet>617</a>                .ok_or(SetupError::UnknownClientId)<span class="question-mark">?
-<a href=#618 id=618 data-nosnippet>618</a>                </span>.read()
-<a href=#619 id=619 data-nosnippet>619</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#620 id=620 data-nosnippet>620</a>            <span class="kw">let </span>key_package = <span class="self">self
-<a href=#621 id=621 data-nosnippet>621</a>                </span>.get_fresh_key_package(<span class="kw-2">&amp;</span>addee, group.ciphersuite)
-<a href=#622 id=622 data-nosnippet>622</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#623 id=623 data-nosnippet>623</a>            key_packages.push(key_package);
-<a href=#624 id=624 data-nosnippet>624</a>        }
-<a href=#625 id=625 data-nosnippet>625</a>        <span class="kw">let </span>(messages, welcome_option, <span class="kw">_</span>) = adder
-<a href=#626 id=626 data-nosnippet>626</a>            .add_members(action_type, <span class="kw-2">&amp;</span>group.group_id, <span class="kw-2">&amp;</span>key_packages)
-<a href=#627 id=627 data-nosnippet>627</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#628 id=628 data-nosnippet>628</a>        <span class="kw">for </span>message <span class="kw">in </span>messages {
-<a href=#629 id=629 data-nosnippet>629</a>            <span class="self">self</span>.distribute_to_members(adder_id, group, <span class="kw-2">&amp;</span>message.into(), authentication_service)
-<a href=#630 id=630 data-nosnippet>630</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#631 id=631 data-nosnippet>631</a>        }
-<a href=#632 id=632 data-nosnippet>632</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(welcome) = welcome_option {
-<a href=#633 id=633 data-nosnippet>633</a>            <span class="self">self</span>.deliver_welcome(welcome, group).<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#634 id=634 data-nosnippet>634</a>        }
-<a href=#635 id=635 data-nosnippet>635</a>        <span class="prelude-val">Ok</span>(())
-<a href=#636 id=636 data-nosnippet>636</a>    }
-<a href=#637 id=637 data-nosnippet>637</a>
-<a href=#638 id=638 data-nosnippet>638</a>    <span class="doccomment">/// Has the `remover` propose or commit (depending on the `action_type`) the
-<a href=#639 id=639 data-nosnippet>639</a>    /// removal the `target_members` from the Group `group`. If the `remover` or
-<a href=#640 id=640 data-nosnippet>640</a>    /// one of the `target_members` is not part of the group, it returns an
-<a href=#641 id=641 data-nosnippet>641</a>    /// error.
-<a href=#642 id=642 data-nosnippet>642</a>    </span><span class="attr">#[openmls_traits::maybe_async]
-<a href=#643 id=643 data-nosnippet>643</a>    </span><span class="kw">pub async fn </span>remove_clients&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
-<a href=#644 id=644 data-nosnippet>644</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
-<a href=#645 id=645 data-nosnippet>645</a>        action_type: ActionType,
-<a href=#646 id=646 data-nosnippet>646</a>        group: <span class="kw-2">&amp;mut </span>Group,
-<a href=#647 id=647 data-nosnippet>647</a>        remover_id: <span class="kw-2">&amp;</span>[u8],
-<a href=#648 id=648 data-nosnippet>648</a>        target_members: <span class="kw-2">&amp;</span>[LeafNodeIndex],
-<a href=#649 id=649 data-nosnippet>649</a>        authentication_service: AS,
-<a href=#650 id=650 data-nosnippet>650</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), SetupError&lt;Provider::StorageError&gt;&gt; {
-<a href=#651 id=651 data-nosnippet>651</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#652 id=652 data-nosnippet>652</a>        <span class="kw">let </span>remover = clients
-<a href=#653 id=653 data-nosnippet>653</a>            .get(remover_id)
-<a href=#654 id=654 data-nosnippet>654</a>            .ok_or(SetupError::UnknownClientId)<span class="question-mark">?
-<a href=#655 id=655 data-nosnippet>655</a>            </span>.read()
-<a href=#656 id=656 data-nosnippet>656</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
-<a href=#657 id=657 data-nosnippet>657</a>        <span class="kw">let </span>(messages, welcome_option, <span class="kw">_</span>) = remover
-<a href=#658 id=658 data-nosnippet>658</a>            .remove_members(action_type, <span class="kw-2">&amp;</span>group.group_id, target_members)
-<a href=#659 id=659 data-nosnippet>659</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#660 id=660 data-nosnippet>660</a>        <span class="kw">for </span>message <span class="kw">in </span>messages {
-<a href=#661 id=661 data-nosnippet>661</a>            <span class="self">self</span>.distribute_to_members(remover_id, group, <span class="kw-2">&amp;</span>message.into(), <span class="kw-2">&amp;</span>authentication_service)
-<a href=#662 id=662 data-nosnippet>662</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#663 id=663 data-nosnippet>663</a>        }
-<a href=#664 id=664 data-nosnippet>664</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(welcome) = welcome_option {
-<a href=#665 id=665 data-nosnippet>665</a>            <span class="self">self</span>.deliver_welcome(welcome, group).<span class="kw">await</span><span class="question-mark">?</span>;
-<a href=#666 id=666 data-nosnippet>666</a>        }
-<a href=#667 id=667 data-nosnippet>667</a>        <span class="prelude-val">Ok</span>(())
-<a href=#668 id=668 data-nosnippet>668</a>    }
-<a href=#669 id=669 data-nosnippet>669</a>}
-<a href=#670 id=670 data-nosnippet>670</a>
-<a href=#671 id=671 data-nosnippet>671</a><span class="comment">// This function signature is used in the callback for credential validation.
-<a href=#672 id=672 data-nosnippet>672</a>// This particular function just accepts any credential. If you want to validate
-<a href=#673 id=673 data-nosnippet>673</a>// credentials in your test, don't use this.
-<a href=#674 id=674 data-nosnippet>674</a></span><span class="kw">pub fn </span>noop_authentication_service(_cred: <span class="kw-2">&amp;</span>Credential) -&gt; bool {
-<a href=#675 id=675 data-nosnippet>675</a>    <span class="bool-val">true
-<a href=#676 id=676 data-nosnippet>676</a></span>}
+<a href=#529 id=529 data-nosnippet>529</a>        <span class="kw">let </span><span class="kw-2">mut </span>groups = <span class="self">self</span>.groups.write().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#530 id=530 data-nosnippet>530</a>        <span class="kw">let </span>group = groups
+<a href=#531 id=531 data-nosnippet>531</a>            .get_mut(<span class="kw-2">&amp;</span>group_id)
+<a href=#532 id=532 data-nosnippet>532</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#533 id=533 data-nosnippet>533</a>
+<a href=#534 id=534 data-nosnippet>534</a>        <span class="comment">// Get new members to add to the group.
+<a href=#535 id=535 data-nosnippet>535</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>new_members = <span class="self">self</span>.random_new_members_for_group(group, target_group_size - <span class="number">1</span>)<span class="question-mark">?</span>;
+<a href=#536 id=536 data-nosnippet>536</a>
+<a href=#537 id=537 data-nosnippet>537</a>        <span class="comment">// Add new members bit by bit.
+<a href=#538 id=538 data-nosnippet>538</a>        </span><span class="kw">while </span>!new_members.is_empty() {
+<a href=#539 id=539 data-nosnippet>539</a>            <span class="comment">// Pick a random adder.
+<a href=#540 id=540 data-nosnippet>540</a>            </span><span class="kw">let </span>adder_id = group.random_group_member();
+<a href=#541 id=541 data-nosnippet>541</a>            <span class="comment">// Add between 1 and 5 new members.
+<a href=#542 id=542 data-nosnippet>542</a>            </span><span class="kw">let </span>number_of_adds = ((rand::rng().next_u32() <span class="kw">as </span>usize) % <span class="number">5 </span>% new_members.len()) + <span class="number">1</span>;
+<a href=#543 id=543 data-nosnippet>543</a>            <span class="kw">let </span>members_to_add = new_members.drain(<span class="number">0</span>..number_of_adds).collect();
+<a href=#544 id=544 data-nosnippet>544</a>            <span class="self">self</span>.add_clients(
+<a href=#545 id=545 data-nosnippet>545</a>                ActionType::Commit,
+<a href=#546 id=546 data-nosnippet>546</a>                group,
+<a href=#547 id=547 data-nosnippet>547</a>                <span class="kw-2">&amp;</span>adder_id.<span class="number">1</span>,
+<a href=#548 id=548 data-nosnippet>548</a>                members_to_add,
+<a href=#549 id=549 data-nosnippet>549</a>                <span class="kw-2">&amp;</span>authentication_service,
+<a href=#550 id=550 data-nosnippet>550</a>            )
+<a href=#551 id=551 data-nosnippet>551</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#552 id=552 data-nosnippet>552</a>        }
+<a href=#553 id=553 data-nosnippet>553</a>        <span class="prelude-val">Ok</span>(group_id)
+<a href=#554 id=554 data-nosnippet>554</a>    }
+<a href=#555 id=555 data-nosnippet>555</a>
+<a href=#556 id=556 data-nosnippet>556</a>    <span class="doccomment">/// Have the client with identity `client_id` either propose or commit
+<a href=#557 id=557 data-nosnippet>557</a>    /// (depending on `action_type`) a self update in group `group`. Will throw
+<a href=#558 id=558 data-nosnippet>558</a>    /// an error if the client is not actually a member of group `group`.
+<a href=#559 id=559 data-nosnippet>559</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#560 id=560 data-nosnippet>560</a>    </span><span class="kw">pub async fn </span>self_update&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
+<a href=#561 id=561 data-nosnippet>561</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#562 id=562 data-nosnippet>562</a>        action_type: ActionType,
+<a href=#563 id=563 data-nosnippet>563</a>        group: <span class="kw-2">&amp;mut </span>Group,
+<a href=#564 id=564 data-nosnippet>564</a>        client_id: <span class="kw-2">&amp;</span>[u8],
+<a href=#565 id=565 data-nosnippet>565</a>        leaf_node_parameters: LeafNodeParameters,
+<a href=#566 id=566 data-nosnippet>566</a>        authentication_service: <span class="kw-2">&amp;</span>AS,
+<a href=#567 id=567 data-nosnippet>567</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), SetupError&lt;Provider::StorageError&gt;&gt; {
+<a href=#568 id=568 data-nosnippet>568</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#569 id=569 data-nosnippet>569</a>        <span class="kw">let </span>client = clients
+<a href=#570 id=570 data-nosnippet>570</a>            .get(client_id)
+<a href=#571 id=571 data-nosnippet>571</a>            .ok_or(SetupError::UnknownClientId)<span class="question-mark">?
+<a href=#572 id=572 data-nosnippet>572</a>            </span>.read()
+<a href=#573 id=573 data-nosnippet>573</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#574 id=574 data-nosnippet>574</a>        <span class="kw">let </span>(messages, welcome_option, <span class="kw">_</span>) = client
+<a href=#575 id=575 data-nosnippet>575</a>            .self_update(action_type, <span class="kw-2">&amp;</span>group.group_id, leaf_node_parameters)
+<a href=#576 id=576 data-nosnippet>576</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#577 id=577 data-nosnippet>577</a>        <span class="self">self</span>.distribute_to_members(
+<a href=#578 id=578 data-nosnippet>578</a>            <span class="kw-2">&amp;</span>client.identity,
+<a href=#579 id=579 data-nosnippet>579</a>            group,
+<a href=#580 id=580 data-nosnippet>580</a>            <span class="kw-2">&amp;</span>messages.into(),
+<a href=#581 id=581 data-nosnippet>581</a>            authentication_service,
+<a href=#582 id=582 data-nosnippet>582</a>        )
+<a href=#583 id=583 data-nosnippet>583</a>        .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#584 id=584 data-nosnippet>584</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(welcome) = welcome_option {
+<a href=#585 id=585 data-nosnippet>585</a>            <span class="self">self</span>.deliver_welcome(welcome, group).<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#586 id=586 data-nosnippet>586</a>        }
+<a href=#587 id=587 data-nosnippet>587</a>        <span class="prelude-val">Ok</span>(())
+<a href=#588 id=588 data-nosnippet>588</a>    }
+<a href=#589 id=589 data-nosnippet>589</a>
+<a href=#590 id=590 data-nosnippet>590</a>    <span class="doccomment">/// Has the `adder` either propose or commit (depending on the
+<a href=#591 id=591 data-nosnippet>591</a>    /// `action_type`) an add of the `addee` to the Group `group`. Returns an
+<a href=#592 id=592 data-nosnippet>592</a>    /// error if
+<a href=#593 id=593 data-nosnippet>593</a>    /// * the `adder` is not part of the group
+<a href=#594 id=594 data-nosnippet>594</a>    /// * the `addee` is already part of the group
+<a href=#595 id=595 data-nosnippet>595</a>    /// * the `addee` doesn't support the group's ciphersuite.
+<a href=#596 id=596 data-nosnippet>596</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#597 id=597 data-nosnippet>597</a>    </span><span class="kw">pub async fn </span>add_clients&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
+<a href=#598 id=598 data-nosnippet>598</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#599 id=599 data-nosnippet>599</a>        action_type: ActionType,
+<a href=#600 id=600 data-nosnippet>600</a>        group: <span class="kw-2">&amp;mut </span>Group,
+<a href=#601 id=601 data-nosnippet>601</a>        adder_id: <span class="kw-2">&amp;</span>[u8],
+<a href=#602 id=602 data-nosnippet>602</a>        addees: Vec&lt;Vec&lt;u8&gt;&gt;,
+<a href=#603 id=603 data-nosnippet>603</a>        authentication_service: <span class="kw-2">&amp;</span>AS,
+<a href=#604 id=604 data-nosnippet>604</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), SetupError&lt;Provider::StorageError&gt;&gt; {
+<a href=#605 id=605 data-nosnippet>605</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#606 id=606 data-nosnippet>606</a>        <span class="kw">let </span>adder = clients
+<a href=#607 id=607 data-nosnippet>607</a>            .get(adder_id)
+<a href=#608 id=608 data-nosnippet>608</a>            .ok_or(SetupError::UnknownClientId)<span class="question-mark">?
+<a href=#609 id=609 data-nosnippet>609</a>            </span>.read()
+<a href=#610 id=610 data-nosnippet>610</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#611 id=611 data-nosnippet>611</a>        <span class="kw">if </span>group
+<a href=#612 id=612 data-nosnippet>612</a>            .members
+<a href=#613 id=613 data-nosnippet>613</a>            .iter()
+<a href=#614 id=614 data-nosnippet>614</a>            .any(|(<span class="kw">_</span>, id)| addees.iter().any(|client_id| client_id == id))
+<a href=#615 id=615 data-nosnippet>615</a>        {
+<a href=#616 id=616 data-nosnippet>616</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(SetupError::ClientAlreadyInGroup);
+<a href=#617 id=617 data-nosnippet>617</a>        }
+<a href=#618 id=618 data-nosnippet>618</a>        <span class="kw">let </span><span class="kw-2">mut </span>key_packages = Vec::new();
+<a href=#619 id=619 data-nosnippet>619</a>        <span class="kw">for </span>addee_id <span class="kw">in </span><span class="kw-2">&amp;</span>addees {
+<a href=#620 id=620 data-nosnippet>620</a>            <span class="kw">let </span>addee = clients
+<a href=#621 id=621 data-nosnippet>621</a>                .get(addee_id)
+<a href=#622 id=622 data-nosnippet>622</a>                .ok_or(SetupError::UnknownClientId)<span class="question-mark">?
+<a href=#623 id=623 data-nosnippet>623</a>                </span>.read()
+<a href=#624 id=624 data-nosnippet>624</a>                .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#625 id=625 data-nosnippet>625</a>            <span class="kw">let </span>key_package = <span class="self">self
+<a href=#626 id=626 data-nosnippet>626</a>                </span>.get_fresh_key_package(<span class="kw-2">&amp;</span>addee, group.ciphersuite)
+<a href=#627 id=627 data-nosnippet>627</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#628 id=628 data-nosnippet>628</a>            key_packages.push(key_package);
+<a href=#629 id=629 data-nosnippet>629</a>        }
+<a href=#630 id=630 data-nosnippet>630</a>        <span class="kw">let </span>(messages, welcome_option, <span class="kw">_</span>) = adder
+<a href=#631 id=631 data-nosnippet>631</a>            .add_members(action_type, <span class="kw-2">&amp;</span>group.group_id, <span class="kw-2">&amp;</span>key_packages)
+<a href=#632 id=632 data-nosnippet>632</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#633 id=633 data-nosnippet>633</a>        <span class="kw">for </span>message <span class="kw">in </span>messages {
+<a href=#634 id=634 data-nosnippet>634</a>            <span class="self">self</span>.distribute_to_members(adder_id, group, <span class="kw-2">&amp;</span>message.into(), authentication_service)
+<a href=#635 id=635 data-nosnippet>635</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#636 id=636 data-nosnippet>636</a>        }
+<a href=#637 id=637 data-nosnippet>637</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(welcome) = welcome_option {
+<a href=#638 id=638 data-nosnippet>638</a>            <span class="self">self</span>.deliver_welcome(welcome, group).<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#639 id=639 data-nosnippet>639</a>        }
+<a href=#640 id=640 data-nosnippet>640</a>        <span class="prelude-val">Ok</span>(())
+<a href=#641 id=641 data-nosnippet>641</a>    }
+<a href=#642 id=642 data-nosnippet>642</a>
+<a href=#643 id=643 data-nosnippet>643</a>    <span class="doccomment">/// Has the `remover` propose or commit (depending on the `action_type`) the
+<a href=#644 id=644 data-nosnippet>644</a>    /// removal the `target_members` from the Group `group`. If the `remover` or
+<a href=#645 id=645 data-nosnippet>645</a>    /// one of the `target_members` is not part of the group, it returns an
+<a href=#646 id=646 data-nosnippet>646</a>    /// error.
+<a href=#647 id=647 data-nosnippet>647</a>    </span><span class="attr">#[openmls_traits::maybe_async]
+<a href=#648 id=648 data-nosnippet>648</a>    </span><span class="kw">pub async fn </span>remove_clients&lt;AS: Fn(<span class="kw-2">&amp;</span>Credential) -&gt; bool&gt;(
+<a href=#649 id=649 data-nosnippet>649</a>        <span class="kw-2">&amp;</span><span class="self">self</span>,
+<a href=#650 id=650 data-nosnippet>650</a>        action_type: ActionType,
+<a href=#651 id=651 data-nosnippet>651</a>        group: <span class="kw-2">&amp;mut </span>Group,
+<a href=#652 id=652 data-nosnippet>652</a>        remover_id: <span class="kw-2">&amp;</span>[u8],
+<a href=#653 id=653 data-nosnippet>653</a>        target_members: <span class="kw-2">&amp;</span>[LeafNodeIndex],
+<a href=#654 id=654 data-nosnippet>654</a>        authentication_service: AS,
+<a href=#655 id=655 data-nosnippet>655</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), SetupError&lt;Provider::StorageError&gt;&gt; {
+<a href=#656 id=656 data-nosnippet>656</a>        <span class="kw">let </span>clients = <span class="self">self</span>.clients.read().expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#657 id=657 data-nosnippet>657</a>        <span class="kw">let </span>remover = clients
+<a href=#658 id=658 data-nosnippet>658</a>            .get(remover_id)
+<a href=#659 id=659 data-nosnippet>659</a>            .ok_or(SetupError::UnknownClientId)<span class="question-mark">?
+<a href=#660 id=660 data-nosnippet>660</a>            </span>.read()
+<a href=#661 id=661 data-nosnippet>661</a>            .expect(<span class="string">"An unexpected error occurred."</span>);
+<a href=#662 id=662 data-nosnippet>662</a>        <span class="kw">let </span>(messages, welcome_option, <span class="kw">_</span>) = remover
+<a href=#663 id=663 data-nosnippet>663</a>            .remove_members(action_type, <span class="kw-2">&amp;</span>group.group_id, target_members)
+<a href=#664 id=664 data-nosnippet>664</a>            .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#665 id=665 data-nosnippet>665</a>        <span class="kw">for </span>message <span class="kw">in </span>messages {
+<a href=#666 id=666 data-nosnippet>666</a>            <span class="self">self</span>.distribute_to_members(remover_id, group, <span class="kw-2">&amp;</span>message.into(), <span class="kw-2">&amp;</span>authentication_service)
+<a href=#667 id=667 data-nosnippet>667</a>                .<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#668 id=668 data-nosnippet>668</a>        }
+<a href=#669 id=669 data-nosnippet>669</a>        <span class="kw">if let </span><span class="prelude-val">Some</span>(welcome) = welcome_option {
+<a href=#670 id=670 data-nosnippet>670</a>            <span class="self">self</span>.deliver_welcome(welcome, group).<span class="kw">await</span><span class="question-mark">?</span>;
+<a href=#671 id=671 data-nosnippet>671</a>        }
+<a href=#672 id=672 data-nosnippet>672</a>        <span class="prelude-val">Ok</span>(())
+<a href=#673 id=673 data-nosnippet>673</a>    }
+<a href=#674 id=674 data-nosnippet>674</a>}
+<a href=#675 id=675 data-nosnippet>675</a>
+<a href=#676 id=676 data-nosnippet>676</a><span class="comment">// This function signature is used in the callback for credential validation.
+<a href=#677 id=677 data-nosnippet>677</a>// This particular function just accepts any credential. If you want to validate
+<a href=#678 id=678 data-nosnippet>678</a>// credentials in your test, don't use this.
+<a href=#679 id=679 data-nosnippet>679</a></span><span class="kw">pub fn </span>noop_authentication_service(_cred: <span class="kw-2">&amp;</span>Credential) -&gt; bool {
+<a href=#680 id=680 data-nosnippet>680</a>    <span class="bool-val">true
+<a href=#681 id=681 data-nosnippet>681</a></span>}
 </code></pre></div></section></main></body></html>
