@@ -83,8 +83,11 @@ reallyme-provider = [
     # ciphersuite discriminants are defined only in the PQ draft feature.
     "draft-ietf-mls-pq-ciphersuites",
 ]
-# Recognize the private-use suite when the application supplies a matching provider.
-reallyme-slh-dsa = ["openmls_traits/reallyme-slh-dsa"]
+# Keep the PQ types and provider features in sync when recognizing this suite.
+reallyme-slh-dsa = [
+    "draft-ietf-mls-pq-ciphersuites",
+    "openmls_traits/reallyme-slh-dsa",
+]
 # Compile the KAT regenerators. Opt in when refreshing the bundled JSON test
 # vectors.
 generate-kats = []

@@ -70,6 +70,7 @@ impl<Provider: OpenMlsProvider> Client<Provider> {
         )
         .await
         .unwrap();
+        let signer = keys.signer(self.provider.crypto());
 
         let key_package = KeyPackage::builder()
             .leaf_node_capabilities(
@@ -78,7 +79,7 @@ impl<Provider: OpenMlsProvider> Client<Provider> {
             .build(
                 ciphersuite,
                 &self.provider,
-                &keys,
+                &signer,
                 credential_with_key.clone(),
             )
             .await
@@ -101,13 +102,14 @@ impl<Provider: OpenMlsProvider> Client<Provider> {
             .get(&ciphersuite)
             .ok_or(ClientError::CiphersuiteNotSupported);
         let credential_with_key = credential_with_key?;
-        let signer = SignatureKeyPair::read(
+        let signature_keys = SignatureKeyPair::read(
             self.provider.storage(),
             credential_with_key.signature_key.as_slice(),
             ciphersuite.signature_algorithm(),
         )
         .await
         .unwrap();
+        let signer = signature_keys.signer(self.provider.crypto());
 
         let group_state = MlsGroup::new(
             &self.provider,
@@ -257,13 +259,14 @@ impl<Provider: OpenMlsProvider> Client<Provider> {
         // Get the signature public key to read the signer from the
         // key store.
         let signature_pk = group.own_leaf().unwrap().signature_key();
-        let signer = SignatureKeyPair::read(
+        let signature_keys = SignatureKeyPair::read(
             self.provider.storage(),
             signature_pk.as_slice(),
             group.ciphersuite().signature_algorithm(),
         )
         .await
         .unwrap();
+        let signer = signature_keys.signer(self.provider.crypto());
         let (msg, welcome_option, group_info) = match action_type {
             ActionType::Commit => {
                 let bundle = group
@@ -313,13 +316,14 @@ impl<Provider: OpenMlsProvider> Client<Provider> {
         // Get the signature public key to read the signer from the
         // key store.
         let signature_pk = group.own_leaf().unwrap().signature_key();
-        let signer = SignatureKeyPair::read(
+        let signature_keys = SignatureKeyPair::read(
             self.provider.storage(),
             signature_pk.as_slice(),
             group.ciphersuite().signature_algorithm(),
         )
         .await
         .unwrap();
+        let signer = signature_keys.signer(self.provider.crypto());
         let action_results = match action_type {
             ActionType::Commit => {
                 let (messages, welcome_message, group_info) = group
@@ -373,13 +377,14 @@ impl<Provider: OpenMlsProvider> Client<Provider> {
         // Get the signature public key to read the signer from the
         // key store.
         let signature_pk = group.own_leaf().unwrap().signature_key();
-        let signer = SignatureKeyPair::read(
+        let signature_keys = SignatureKeyPair::read(
             self.provider.storage(),
             signature_pk.as_slice(),
             group.ciphersuite().signature_algorithm(),
         )
         .await
         .unwrap();
+        let signer = signature_keys.signer(self.provider.crypto());
         let action_results = match action_type {
             ActionType::Commit => {
                 let (message, welcome_option, group_info) = group

@@ -157,8 +157,12 @@ impl<Provider: OpenMlsProvider + Default> MlsGroupTestSetup<Provider> {
             let mut credentials = HashMap::new();
             for ciphersuite in provider.crypto().supported_ciphersuites().iter() {
                 let credential = BasicCredential::new(identity.clone());
-                let signature_keys =
-                    SignatureKeyPair::new(ciphersuite.signature_algorithm()).unwrap();
+                // The provider owns the key encoding for every scheme it advertises.
+                let signature_keys = SignatureKeyPair::generate(
+                    provider.crypto(),
+                    ciphersuite.signature_algorithm(),
+                )
+                .unwrap();
                 signature_keys.store(provider.storage()).await.unwrap();
                 let signature_key = OpenMlsSignaturePublicKey::new(
                     signature_keys.public().into(),
@@ -401,13 +405,14 @@ impl<Provider: OpenMlsProvider + Default> MlsGroupTestSetup<Provider> {
                 // Get the signature public key to read the signer from the
                 // key store.
                 let signature_pk = group_state.own_leaf().unwrap().signature_key();
-                let signer = SignatureKeyPair::read(
+                let signature_keys = SignatureKeyPair::read(
                     m.provider.storage(),
                     signature_pk.as_slice(),
                     group_state.ciphersuite().signature_algorithm(),
                 )
                 .await
                 .unwrap();
+                let signer = signature_keys.signer(m.provider.crypto());
                 let message = group_state
                     .create_message(&m.provider, &signer, "Hello World!".as_bytes())
                     .await
